@@ -88,8 +88,9 @@ def checkpoints():
     for tag, ref in [('CE','E31_transfer_families'), ('LS','E42_transfer_loss_official_test')]:
         p = RESULTS / ref / 'frozen_protocol.json'
         obj = read(p)
-        path = best_checkpoint(RESULTS / obj['run'])
-        summary = read(path.with_name('summary.json'))
+        run_folder = RESULTS / obj['run']
+        path = best_checkpoint(run_folder)
+        summary = read(run_folder / 'summary.json')
         assert digest(path) == obj['checkpoint_sha256'] == summary['best_sha256']
         assert summary['config']['seed'] == 42 and summary['config']['transfer_family'] == 'efficientnet_b0'
         assert summary['config']['input_size'] == 96 and summary['best_epoch'] == 12
