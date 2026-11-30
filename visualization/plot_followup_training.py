@@ -1,14 +1,13 @@
 """Visualize the verified E46–E49 validation comparisons."""
-from src.paths import RESULTS
-from hashlib import file_digest
 import json
-from pathlib import Path
 from statistics import mean, stdev
 
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.ticker import FuncFormatter, MultipleLocator, PercentFormatter
 
+from src.data.prepare_data import file_digest
+from src.paths import RESULTS
 
 OUT = RESULTS / "E46_E49_followup_training"
 INK, MUTED, GRID = "#172B3A", "#506272", "#E2E9EF"
@@ -18,9 +17,8 @@ TEAL, BLUE, RUST, GRAY = "#146B70", "#285B8B", "#AF5237", "#627286"
 def records(study):
     folder = OUT / study
     evidence = json.loads((folder / "evidence.json").read_text(encoding="utf-8"))
-    with (folder / "val_predictions.npz").open("rb") as stream:
-        if file_digest(stream, "sha256").hexdigest() != evidence["predictions_sha256"]:
-            raise ValueError(f"Predictions changed after verification: {study}")
+    if file_digest(folder / "val_predictions.npz", "sha256") != evidence["predictions_sha256"]:
+        raise ValueError(f"Predictions changed after verification: {study}")
     return evidence
 
 
