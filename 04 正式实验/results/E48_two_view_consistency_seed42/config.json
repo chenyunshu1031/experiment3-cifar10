@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "model": "transfer96",
+  "epochs": 12,
+  "batch_size": 64,
+  "lr": 0.001,
+  "warmup_epochs": 5,
+  "optimizer": "AdamW",
+  "momentum": 0.9,
+  "weight_decay": 0.01,
+  "augment": "basic",
+  "loss": "label_smoothed_cross_entropy",
+  "scheduler": "transfer_cosine",
+  "precision": "fp16_amp",
+  "torch": "2.7.1+cu118",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "label_smoothing": 0.05,
+  "input_size": 96,
+  "freeze_epochs": 2,
+  "backbone_lr": 0.0003,
+  "pretrained": true,
+  "weight_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+  "transfer_family": "efficientnet_b0",
+  "two_view_training": true,
+  "flip_consistency_weight": 0.5
+}

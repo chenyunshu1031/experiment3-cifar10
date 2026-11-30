@@ -1,0 +1,185 @@
+{
+  "training_seeds": [
+    42,
+    2026,
+    3407
+  ],
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "epochs": 60,
+  "selection": "Per-run best clean validation checkpoint; same SGD schedule and weight decay",
+  "occlusion": {
+    "size": 12,
+    "fill": 0.5,
+    "seed": 20261125,
+    "precision": "GPU float32"
+  },
+  "results": {
+    "42": {
+      "clean_validation": {
+        "n": 4000,
+        "basic_correct": 3646,
+        "erase_correct": 3678,
+        "corrected": 180,
+        "new_errors": 148,
+        "difference_pp": 0.8
+      },
+      "occlusion_validation": {
+        "n": 4000,
+        "basic_correct": 2915,
+        "erase_correct": 3323,
+        "corrected": 615,
+        "new_errors": 207,
+        "difference_pp": 10.2
+      },
+      "official_test": {
+        "n": 10000,
+        "basic_correct": 9032,
+        "erase_correct": 9050,
+        "corrected": 457,
+        "new_errors": 439,
+        "difference_pp": 0.18
+      },
+      "runs": {
+        "basic": {
+          "run": "E25_four_stages_seed42",
+          "best_epoch": 56,
+          "val_accuracy": 0.9115,
+          "val_loss": 0.3265267332792282,
+          "epochs": 60,
+          "seconds": 393.48746809999994
+        },
+        "erase": {
+          "run": "E28_erase_seed42",
+          "best_epoch": 55,
+          "val_accuracy": 0.9195,
+          "val_loss": 0.2767371543645859,
+          "epochs": 60,
+          "seconds": 389.94400590000015
+        }
+      },
+      "weights": {
+        "basic": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+        "erase": "302f44684a3bfb9d727ea8b261cb134f5df3ce8fb11b311db460722692ee0576"
+      },
+      "protocol_sha256": "4ab0701d35471df6b7a8e9c005da4689a1175a56d2bed1459058bcda26fc933c",
+      "predictions_sha256": "14640690cd1ba2c78cfd5797a2a50d9618475d09949abdd08222eaf6dafd067b"
+    },
+    "2026": {
+      "clean_validation": {
+        "n": 4000,
+        "basic_correct": 3676,
+        "erase_correct": 3659,
+        "corrected": 148,
+        "new_errors": 165,
+        "difference_pp": -0.425
+      },
+      "occlusion_validation": {
+        "n": 4000,
+        "basic_correct": 2974,
+        "erase_correct": 3321,
+        "corrected": 559,
+        "new_errors": 212,
+        "difference_pp": 8.675
+      },
+      "official_test": {
+        "n": 10000,
+        "basic_correct": 9081,
+        "erase_correct": 9074,
+        "corrected": 399,
+        "new_errors": 406,
+        "difference_pp": -0.07
+      },
+      "runs": {
+        "basic": {
+          "run": "E30_basic_seed2026",
+          "best_epoch": 60,
+          "val_accuracy": 0.919,
+          "val_loss": 0.29310834550857545,
+          "epochs": 60,
+          "seconds": 384.76186539999986
+        },
+        "erase": {
+          "run": "E30_erase_seed2026",
+          "best_epoch": 58,
+          "val_accuracy": 0.91475,
+          "val_loss": 0.29894145727157595,
+          "epochs": 60,
+          "seconds": 390.2090751000001
+        }
+      },
+      "weights": {
+        "basic": "6db59887b190318cf71288e26bb3a87f2d0bffa8ca48b53dc2c5bc183144ce57",
+        "erase": "8606b6bbb0845fa1c177bcc40bcc9516807389834fa63507c381f4fc2017dabc"
+      },
+      "protocol_sha256": "8a3a707f324cae619a26bbcb2b2649fd2bc5bc2ccaf0e63d5415aa95f0babd32",
+      "predictions_sha256": "068d32365caec63d1449b542f774a012f9ac3ea2227efc02537210a301ec0ea5"
+    },
+    "3407": {
+      "clean_validation": {
+        "n": 4000,
+        "basic_correct": 3666,
+        "erase_correct": 3667,
+        "corrected": 160,
+        "new_errors": 159,
+        "difference_pp": 0.025
+      },
+      "occlusion_validation": {
+        "n": 4000,
+        "basic_correct": 2912,
+        "erase_correct": 3324,
+        "corrected": 606,
+        "new_errors": 194,
+        "difference_pp": 10.3
+      },
+      "official_test": {
+        "n": 10000,
+        "basic_correct": 9077,
+        "erase_correct": 9088,
+        "corrected": 410,
+        "new_errors": 399,
+        "difference_pp": 0.11
+      },
+      "runs": {
+        "basic": {
+          "run": "E30_basic_seed3407",
+          "best_epoch": 59,
+          "val_accuracy": 0.9165,
+          "val_loss": 0.3210858461856842,
+          "epochs": 60,
+          "seconds": 386.64451349999996
+        },
+        "erase": {
+          "run": "E30_erase_seed3407",
+          "best_epoch": 59,
+          "val_accuracy": 0.91675,
+          "val_loss": 0.2847373073101044,
+          "epochs": 60,
+          "seconds": 393.23900629999997
+        }
+      },
+      "weights": {
+        "basic": "76759e83aed5ca87fb2c90d4b521b25740a89a42b9632efd01db8747ec6ce9ed",
+        "erase": "9fdfc72c5ce14c7cee232f5cbd896bcf9e7c5dfdabb49867d149e9b70687a302"
+      },
+      "protocol_sha256": "1d2dfb7d7c535cf42bc4ec95d7e3dfab9c6b1d5274db98670c65d973f859af66",
+      "predictions_sha256": "333aed81c701d05073dcb9d941d2e8db4e8d690a0613ca48026e6ef963ba3bc9"
+    }
+  },
+  "summary": {
+    "clean_validation": {
+      "mean_pp": 0.13333333333333336,
+      "sd_pp": 0.6196437148340435,
+      "wins": 2
+    },
+    "occlusion_validation": {
+      "mean_pp": 9.725,
+      "sd_pp": 0.9107002800043488,
+      "wins": 3
+    },
+    "official_test": {
+      "mean_pp": 0.07333333333333333,
+      "sd_pp": 0.12897028081435402,
+      "wins": 2
+    }
+  }
+}

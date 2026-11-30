@@ -1,0 +1,9 @@
+﻿index,truth,group_e38_fp32,origin,CE_prediction,CE_confidence,LS_prediction,LS_confidence
+1015,dog,both_correct,E39,dog,0.9999999855122519,dog,0.9940586129557042
+25996,cat,both_correct,E39,cat,0.9997722806210896,cat,0.9717151097122511
+7590,dog,both_correct,E39,dog,0.9990058057622786,dog,0.9424503661819212
+39645,dog,both_wrong,E39,horse,0.9361280774356824,horse,0.571173375599
+9,cat,both_correct,fixed sorted supplemental,cat,0.9999998929831623,cat,0.9576996159170282
+59,cat,both_wrong,fixed sorted supplemental,deer,0.6911191220792559,truck,0.5171790723406556
+191,horse,smoothed_corrected,fixed sorted supplemental,ship,0.6287750104978006,horse,0.4613191002151898
+734,dog,smoothed_new_error,fixed sorted supplemental,dog,0.9074082507875635,cat,0.4940497054418284

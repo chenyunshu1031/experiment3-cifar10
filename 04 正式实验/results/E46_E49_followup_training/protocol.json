@@ -1,0 +1,79 @@
+{
+  "scope": "Validation-only studies with the frozen main split. No official test used to choose models.",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "E46": {
+    "seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "arms": {
+      "42": [
+        "E46_b0_32_random_seed42",
+        "E46_b0_32_imagenet_seed42",
+        "E46_b0_96_random_seed42",
+        "E31_efficientnet_b0_seed42"
+      ],
+      "2026": [
+        "E46_b0_32_random_seed2026",
+        "E46_b0_32_imagenet_seed2026",
+        "E46_b0_96_random_seed2026",
+        "E41_ce_seed2026"
+      ],
+      "3407": [
+        "E46_b0_32_random_seed3407",
+        "E46_b0_32_imagenet_seed3407",
+        "E46_b0_96_random_seed3407",
+        "E41_ce_seed3407"
+      ]
+    },
+    "comparison": "Same EfficientNet-B0 backbone and 12-epoch transfer schedule including head-only epochs 1–2 for all arms, same ImageNet normalization. Vary size and ImageNet vs random initialization."
+  },
+  "E47": {
+    "seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "arms": {
+      "42": [
+        "E31_resnet18_seed42",
+        "E31_vgg11_bn_seed42",
+        "E31_mobilenet_v3_large_seed42",
+        "E31_deit_tiny_seed42",
+        "E31_efficientnet_b0_seed42"
+      ],
+      "2026": [
+        "E47_resnet18_seed2026",
+        "E47_vgg11_bn_seed2026",
+        "E47_mobilenet_v3_large_seed2026",
+        "E47_deit_tiny_seed2026",
+        "E41_ce_seed2026"
+      ],
+      "3407": [
+        "E47_resnet18_seed3407",
+        "E47_vgg11_bn_seed3407",
+        "E47_mobilenet_v3_large_seed3407",
+        "E47_deit_tiny_seed3407",
+        "E41_ce_seed3407"
+      ]
+    },
+    "comparison": "Five family protocols from E31, including cross-entropy, 96x96 and the same 12 epochs."
+  },
+  "E48": {
+    "seed": 42,
+    "runs": [
+      "E48_two_view_supervised_seed42",
+      "E48_two_view_consistency_seed42"
+    ],
+    "comparison": "Identical two supervised views with 0.05 label smoothing; add symmetric KL weighted 0.5."
+  },
+  "E49": {
+    "seed": 42,
+    "runs": [
+      "E49_four_stage_distilled_seed42",
+      "E49_narrow_three_stage_distilled_seed42"
+    ],
+    "comparison": "Two CNN widths against matching E25 supervised runs; frozen teacher sees the same augmented image resized to 96; weight 0.5, T=4, 60 epochs."
+  }
+}

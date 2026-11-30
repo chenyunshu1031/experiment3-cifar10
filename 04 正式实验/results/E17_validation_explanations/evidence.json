@@ -1,0 +1,256 @@
+{
+  "split": "val_select",
+  "examples": [
+    {
+      "index": 1015,
+      "truth": "dog",
+      "baseline": "dog",
+      "candidate": "dog",
+      "confidence_cnn": 1.0,
+      "confidence_candidate": 1.0,
+      "group": "both_correct"
+    },
+    {
+      "index": 25996,
+      "truth": "cat",
+      "baseline": "dog",
+      "candidate": "cat",
+      "confidence_cnn": 0.9976945519447327,
+      "confidence_candidate": 0.9999997615814209,
+      "group": "corrected"
+    },
+    {
+      "index": 7590,
+      "truth": "dog",
+      "baseline": "dog",
+      "candidate": "frog",
+      "confidence_cnn": 0.9747913479804993,
+      "confidence_candidate": 0.9999890327453613,
+      "group": "new_error"
+    },
+    {
+      "index": 39645,
+      "truth": "dog",
+      "baseline": "horse",
+      "candidate": "horse",
+      "confidence_cnn": 0.9985893368721008,
+      "confidence_candidate": 0.9995501637458801,
+      "group": "both_wrong"
+    }
+  ],
+  "models": {
+    "E01_cnn32_seed42": {
+      "checkpoint": "706db51bd601a68d926c4c9c0df88dc7e5d5c47554c19b8e75e425a8732eb82f",
+      "samples": [
+        {
+          "index": 1015,
+          "target": "dog",
+          "prediction": "dog",
+          "cam_grid": [
+            8,
+            8
+          ],
+          "map_span": 0.8510813117027283,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              16,
+              16
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "index": 25996,
+          "target": "cat",
+          "prediction": "dog",
+          "cam_grid": [
+            8,
+            8
+          ],
+          "map_span": 0.47047409415245056,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              16,
+              16
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "index": 7590,
+          "target": "dog",
+          "prediction": "dog",
+          "cam_grid": [
+            8,
+            8
+          ],
+          "map_span": 0.39391496777534485,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              16,
+              16
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        },
+        {
+          "index": 39645,
+          "target": "dog",
+          "prediction": "horse",
+          "cam_grid": [
+            8,
+            8
+          ],
+          "map_span": 0.30623626708984375,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              16,
+              16
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              4,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "E13_transfer_pretrained_seed42": {
+      "checkpoint": "9eea8496f17b3158af56bc8e1dd1dd41142c083ff763056c7d76b0b24f12b32e",
+      "samples": [
+        {
+          "index": 1015,
+          "target": "dog",
+          "prediction": "dog",
+          "cam_grid": [
+            3,
+            3
+          ],
+          "map_span": 3.4893574714660645,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              24,
+              24
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "index": 25996,
+          "target": "cat",
+          "prediction": "cat",
+          "cam_grid": [
+            3,
+            3
+          ],
+          "map_span": 2.6737306118011475,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              24,
+              24
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "index": 7590,
+          "target": "dog",
+          "prediction": "frog",
+          "cam_grid": [
+            3,
+            3
+          ],
+          "map_span": 1.0790529251098633,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              24,
+              24
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        },
+        {
+          "index": 39645,
+          "target": "dog",
+          "prediction": "horse",
+          "cam_grid": [
+            3,
+            3
+          ],
+          "map_span": 1.2555943727493286,
+          "map_empty": false,
+          "feature_sizes": [
+            [
+              24,
+              24
+            ],
+            [
+              12,
+              12
+            ],
+            [
+              6,
+              6
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "target_rule": "Same true-class pre-softmax score for both models.",
+  "precision": "CPU float32",
+  "feature_rule": "Mean absolute activation across channels, with three recorded stages per model."
+}

@@ -1,0 +1,79 @@
+{
+  "archive_md5": "c58f30108f718f92721af3b95e74349a",
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "split_sha256": "f8adf602266facf69bb88a0e34ebef8944aa12770992c902cbf07bb88bbf4f42",
+  "counts": {
+    "train": 45000,
+    "val_select": 4000,
+    "val_cal": 1000,
+    "test": 10000
+  },
+  "per_class": {
+    "train": [
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500
+    ],
+    "val_select": [
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400
+    ],
+    "val_cal": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "test": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "training_rgb_statistics": {
+    "mean": [
+      0.491266101069,
+      0.48209978205,
+      0.446431556202
+    ],
+    "std": [
+      0.246961975316,
+      0.243392331053,
+      0.261416590961
+    ]
+  },
+  "usage": {
+    "train": "fit model weights",
+    "val_select": "select settings and checkpoints",
+    "val_cal": "fit probability calibration for frozen models",
+    "test": "final evaluation"
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "started_at": "2026-11-30T12:02:38.776613+08:00",
+  "command": [
+    "[local-home]\\anaconda3\\envs\\myenv\\python.exe",
+    "[local-home]\\Desktop\\当代人工智能\\03 作业三\\04 正式实验\\results\\E50_E52_final_model_followup\\run_e50.py"
+  ],
+  "python": "3.9.25 (main, Nov  3 2025, 22:44:01) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "2.0.2",
+  "code_fingerprints": {
+    "results\\E50_E52_final_model_followup\\run_e50.py": "9b6fe5d047299aedb940b572ce8073621d9a9c6be9f3a4465b3c9e337ba47b8c",
+    "results\\E50_E52_final_model_followup\\common.py": "616afb94ade0cbcd0db32513ec6abc2c64ad1e785c81574c7cc8e92ef4e8c4ca",
+    "explain_selected_models.py": "9b82d8f6359c6b4053f548cd2e3ab35f9fb155f14ad8cdd709bf5e5a47f5a159",
+    "explain_robustness.py": "203cd5acece2f81609fc8325f478cf28851acac13d31783d639ca7bea859584d",
+    "inference_studies.py": "8c97ff6f2c10f04f548d9d66057e864a0511f2d182c9ada7f35a1bb8e362415a",
+    "train.py": "3da504ae677717284cbb84c26d291b89603897f4d1b188768636788882c2430f"
+  },
+  "torch": "2.7.1+cu118",
+  "torch_threads": 6,
+  "models": {
+    "CE": {
+      "run": "E31_efficientnet_b0_seed42",
+      "checkpoint": "04 正式实验\\results\\E31_efficientnet_b0_seed42\\best.pt",
+      "checkpoint_sha256": "5d56d3d4fa9308201210484566bcc8aea4f02277410df1eb2ef58a7fc05f5059",
+      "frozen_protocol": "04 正式实验\\results\\E31_transfer_families\\frozen_protocol.json",
+      "frozen_protocol_sha256": "32d6f01ef501cf83561ac937df6ce01c5d6339e7844d32c1a579cd8c188307c6",
+      "epoch": 12,
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+      "label_smoothing": 0
+    },
+    "LS": {
+      "run": "E38_smoothing005_seed42",
+      "checkpoint": "04 正式实验\\results\\E38_smoothing005_seed42\\best.pt",
+      "checkpoint_sha256": "4ddd6b7c70e3862621f625c298a4a9fe57812fcf076d30b9a0bb442c450988f8",
+      "frozen_protocol": "04 正式实验\\results\\E42_transfer_loss_official_test\\frozen_protocol.json",
+      "frozen_protocol_sha256": "80fde73ec7152bb82ea2e53298d5c24114a3454dfe92d46c116be3104e06c6ca",
+      "epoch": 12,
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+      "label_smoothing": 0.05
+    }
+  },
+  "references": {
+    "E25/E02": "retain existing E39/E40 artifacts; no new inference"
+  },
+  "device": "CPU FP32, no autocast",
+  "evaluation_split": "val_select",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "cohort": [
+    11014,
+    47375,
+    19988,
+    17247,
+    43909,
+    36252,
+    7360,
+    11583,
+    14079,
+    43814,
+    2466,
+    48610,
+    3822,
+    27382,
+    10711,
+    1455,
+    25881,
+    7147,
+    34069,
+    46051,
+    12753,
+    15890,
+    6836,
+    34974,
+    9137,
+    22960,
+    42746,
+    22122,
+    24064,
+    34981,
+    6186,
+    9485,
+    10967,
+    35040,
+    314,
+    43744,
+    30784,
+    40007,
+    28839,
+    48063,
+    15802,
+    11945,
+    32643,
+    13646,
+    38876,
+    36646,
+    8823,
+    4801,
+    34994,
+    1396,
+    28516,
+    3499,
+    33853,
+    20445,
+    18983,
+    16247,
+    12573,
+    34057,
+    33331,
+    28069,
+    13511,
+    46979,
+    12168,
+    4752,
+    44393,
+    7754,
+    7392,
+    40653,
+    38197,
+    27120,
+    22219,
+    19250,
+    39536,
+    7023,
+    2969,
+    44366,
+    4510,
+    18972,
+    24645,
+    48714,
+    31314,
+    18125,
+    16700,
+    29530,
+    40260,
+    6565,
+    46248,
+    39342,
+    44888,
+    10876,
+    44056,
+    25936,
+    2001,
+    16107,
+    34863,
+    21729,
+    10421,
+    33431,
+    15763,
+    3706
+  ],
+  "cohort_per_class": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "original_artifacts": {
+    "E39_selected_model_explanations\\maps_and_occlusion.npz": "bcefbcd2b8817dfb48e45140b769c2a970a9f3d6ea648768cec207d652de2f2b",
+    "E40_explanation_robustness\\attributions_and_deletion.npz": "36dbe1feff93e5d46d184c7c9e4749cdf2c56f9f9c9ed3c29a31a94b3e288bab"
+  },
+  "case_ids": [
+    1015,
+    25996,
+    7590,
+    39645,
+    9,
+    59,
+    191,
+    734
+  ],
+  "case_rule": "keep all E39 case IDs then add smallest unused E38 GPU FP32 validation index in each correctness stratum",
+  "target": "true-class logit",
+  "layer": "backbone.features[-1]",
+  "heat": "E39 normalized [0,1], bilinear 32x32; Pearson excludes constant maps; IoU top ceil(20%*1024)=205 pixels, descending stable row-major ties; constant pair excluded",
+  "patch": {
+    "size": 12,
+    "coords": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        5,
+        20
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        5
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        10,
+        15
+      ],
+      [
+        10,
+        20
+      ],
+      [
+        15,
+        0
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        15,
+        15
+      ],
+      [
+        15,
+        20
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        20,
+        5
+      ],
+      [
+        20,
+        10
+      ],
+      [
+        20,
+        15
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "fill_rgb": 0.5,
+    "seed": 20261129,
+    "random_per_image": 8,
+    "exclude_hot": true,
+    "common_control": "independent RNG with same seed, eight positions excluding both model hot locations; both networks scored on both hot masks"
+  },
+  "deletion": {
+    "tile": 8,
+    "fractions": [
+      0.0,
+      0.0625,
+      0.125,
+      0.25,
+      0.375,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "fill_rgb": 0.5,
+    "seed": 20261130,
+    "random_orders": "exact archived orders"
+  },
+  "effects": {
+    "margin": "true logit minus strongest alternative",
+    "norm_margin": "divide each image model margin by clean centered logit population RMS; exclude denominators <=1e-8",
+    "p_true": "uncalibrated softmax true-class probability",
+    "accuracy": "fraction top-1 correct, per-image before averaging",
+    "patch": "random metric minus hot metric (drop difference)",
+    "deletion": "random metric minus hot metric, trapezoid integration 0–50% divided by 0.5"
+  },
+  "bootstrap": "10,000 paired image resamples within true class; seed 20261130; linear percentile 2.5%/97.5%; paired sample SD; no multiplicity correction"
+}

@@ -1,0 +1,66 @@
+{
+  "official_n": 10000,
+  "verified_models": 20,
+  "primary_model": "E13_transfer_pretrained_seed42",
+  "primary_accuracy": 0.9455,
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "primary_class_accuracy": [
+    0.954,
+    0.979,
+    0.925,
+    0.869,
+    0.95,
+    0.913,
+    0.971,
+    0.965,
+    0.972,
+    0.957
+  ],
+  "replication": {
+    "E01_cnn32_seed42": {
+      "seeds": [
+        42,
+        2026,
+        3407
+      ],
+      "accuracies": [
+        0.8888,
+        0.8852,
+        0.8855
+      ],
+      "mean": 0.8865,
+      "sample_sd": 0.0019974984355438535
+    },
+    "E13_transfer_pretrained_seed42": {
+      "seeds": [
+        42,
+        2026,
+        3407
+      ],
+      "accuracies": [
+        0.9455,
+        0.9476,
+        0.9472
+      ],
+      "mean": 0.9467666666666666,
+      "sample_sd": 0.001115048578911852
+    }
+  },
+  "factorial_interaction_pp": [
+    0.5299999999999971,
+    -0.20999999999999908,
+    -0.05999999999999339
+  ],
+  "protocol_sha256": "41fa67c11956645a7dadd11208f0578f2b489b3731d5fe0c3d3fc82f08d531d7"
+}

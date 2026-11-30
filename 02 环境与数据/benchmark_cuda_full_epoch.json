@@ -1,0 +1,81 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu118",
+  "torchvision": "0.22.1+cu118",
+  "cuda": "11.8",
+  "cudnn": 90100,
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "scope": "CIFAR-10 resident uint8 data; transformed batch, train or validation, metrics, synchronization. Excludes initial loading, checkpoint I/O and report generation.",
+  "amp": true,
+  "full_epoch": true,
+  "cases": [
+    {
+      "case": "cnn32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 288746,
+      "train_steps_per_repeat": 352,
+      "val_steps_per_repeat": 32,
+      "train_s_per_batch": [
+        0.017624217613636365
+      ],
+      "val_s_per_batch": [
+        0.0011807312500000111
+      ],
+      "estimated_epoch_s": 6.2415080000000005,
+      "peak_allocated_mib": 248.21240234375,
+      "peak_reserved_mib": 278.0
+    },
+    {
+      "case": "resnet32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 11173962,
+      "train_steps_per_repeat": 352,
+      "val_steps_per_repeat": 32,
+      "train_s_per_batch": [
+        0.10990744857954547
+      ],
+      "val_s_per_batch": [
+        0.009261571874999985
+      ],
+      "estimated_epoch_s": 38.9837922,
+      "peak_allocated_mib": 577.1318359375,
+      "peak_reserved_mib": 630.0
+    },
+    {
+      "case": "se32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 11218502,
+      "train_steps_per_repeat": 352,
+      "val_steps_per_repeat": 32,
+      "train_s_per_batch": [
+        0.1173924525568182
+      ],
+      "val_s_per_batch": [
+        0.009965590625000242
+      ],
+      "estimated_epoch_s": 41.641042200000015,
+      "peak_allocated_mib": 608.59912109375,
+      "peak_reserved_mib": 670.0
+    },
+    {
+      "case": "transfer96",
+      "size": 96,
+      "batch": 64,
+      "parameters": 11181642,
+      "train_steps_per_repeat": 704,
+      "val_steps_per_repeat": 63,
+      "train_s_per_batch": [
+        0.042872737357954556
+      ],
+      "val_s_per_batch": [
+        0.003775263492063201
+      ],
+      "estimated_epoch_s": 30.420248699999988,
+      "peak_allocated_mib": 435.26611328125,
+      "peak_reserved_mib": 484.0
+    }
+  ]
+}

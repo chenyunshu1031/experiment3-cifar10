@@ -1,0 +1,7 @@
+﻿comparison,setting,run,best_epoch,validation_accuracy
+EMA,ordinary,E36_ema_seed42,12,0.9605
+EMA,averaged,E36_ema_seed42,9,0.96
+schedule,cosine,E31_efficientnet_b0_seed42,12,0.9605
+schedule,plateau,E36_plateau_seed42,10,0.956
+optimizer,AdamW,E36_adamw_lr0005_seed42,12,0.95675
+optimizer,SGD,E36_sgd_lr01_seed42,12,0.9425

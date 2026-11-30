@@ -1,0 +1,107 @@
+{
+  "split": "val_select",
+  "n": 4000,
+  "run": "E13_transfer_pretrained_seed42",
+  "weight_sha256": "9eea8496f17b3158af56bc8e1dd1dd41142c083ff763056c7d76b0b24f12b32e",
+  "temperature": 1.832365987184308,
+  "probability_rule": "Arithmetic mean of original and flipped probabilities after temperature scaling",
+  "single_view": {
+    "accuracy": 0.95375,
+    "nll": 0.14378570836211862,
+    "corrected": 0,
+    "new_errors": 0,
+    "n_extra": 0,
+    "extra_rate": 0.0
+  },
+  "all_flip": {
+    "accuracy": 0.961,
+    "nll": 0.12499746421606865,
+    "corrected": 50,
+    "new_errors": 21,
+    "n_extra": 4000,
+    "extra_rate": 1.0
+  },
+  "lookup": {
+    "0.6": {
+      "accuracy": 0.958,
+      "nll": 0.13697024584314127,
+      "corrected": 32,
+      "new_errors": 15,
+      "n_extra": 149,
+      "extra_rate": 0.03725
+    },
+    "0.7": {
+      "accuracy": 0.9605,
+      "nll": 0.1327450860418283,
+      "corrected": 43,
+      "new_errors": 16,
+      "n_extra": 243,
+      "extra_rate": 0.06075
+    },
+    "0.8": {
+      "accuracy": 0.961,
+      "nll": 0.13090385451077996,
+      "corrected": 50,
+      "new_errors": 21,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    },
+    "0.9": {
+      "accuracy": 0.961,
+      "nll": 0.1285015601939859,
+      "corrected": 50,
+      "new_errors": 21,
+      "n_extra": 551,
+      "extra_rate": 0.13775
+    }
+  },
+  "selection_rule": "Choose maximum validation accuracy with extra-view rate <= 30%; ties prefer fewer extra views then lower threshold.",
+  "chosen_threshold": 0.8,
+  "random_matched": [
+    {
+      "seed": 0,
+      "accuracy": 0.95475,
+      "nll": 0.14212831227726588,
+      "corrected": 6,
+      "new_errors": 2,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    },
+    {
+      "seed": 1,
+      "accuracy": 0.954,
+      "nll": 0.14228456523184335,
+      "corrected": 3,
+      "new_errors": 2,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    },
+    {
+      "seed": 2,
+      "accuracy": 0.954,
+      "nll": 0.14264516960466328,
+      "corrected": 2,
+      "new_errors": 1,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    },
+    {
+      "seed": 3,
+      "accuracy": 0.95475,
+      "nll": 0.1429768015652727,
+      "corrected": 7,
+      "new_errors": 3,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    },
+    {
+      "seed": 4,
+      "accuracy": 0.953,
+      "nll": 0.14376108469484625,
+      "corrected": 0,
+      "new_errors": 3,
+      "n_extra": 361,
+      "extra_rate": 0.09025
+    }
+  ]
+}

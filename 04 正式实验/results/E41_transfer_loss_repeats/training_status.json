@@ -1,0 +1,42 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T10:30:06+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E41_ce_seed2026": {
+      "run": "E41_ce_seed2026",
+      "best_epoch": 11,
+      "val_accuracy": 0.95925,
+      "val_loss": 0.15119211530685425,
+      "epochs": 12,
+      "seconds": 679.4650031999998
+    },
+    "E41_smoothing005_seed2026": {
+      "run": "E41_smoothing005_seed2026",
+      "best_epoch": 11,
+      "val_accuracy": 0.96225,
+      "val_loss": 0.15494724464416504,
+      "epochs": 12,
+      "seconds": 712.5894601
+    },
+    "E41_ce_seed3407": {
+      "run": "E41_ce_seed3407",
+      "best_epoch": 10,
+      "val_accuracy": 0.957,
+      "val_loss": 0.14855681955814362,
+      "epochs": 12,
+      "seconds": 709.6771486000001
+    },
+    "E41_smoothing005_seed3407": {
+      "run": "E41_smoothing005_seed3407",
+      "best_epoch": 12,
+      "val_accuracy": 0.961,
+      "val_loss": 0.1540653576850891,
+      "epochs": 12,
+      "seconds": 710.8178177
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

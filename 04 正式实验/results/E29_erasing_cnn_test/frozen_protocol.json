@@ -1,0 +1,34 @@
+{
+  "run": "E28_erase_seed42",
+  "seed": 42,
+  "widths": [
+    32,
+    64,
+    128,
+    128
+  ],
+  "selection": "E28 highest clean validation accuracy; train-time erasing 0.25.",
+  "validation_accuracy": 0.9195,
+  "checkpoint_sha256": "302f44684a3bfb9d727ea8b261cb134f5df3ce8fb11b311db460722692ee0576",
+  "validation_comparison_sha256": "7809d979cc24eab8fc60ad0033ea4488726f9a270139b9a5691d85e9f638b43a",
+  "original_protocol_sha256": "41fa67c11956645a7dadd11208f0578f2b489b3731d5fe0c3d3fc82f08d531d7",
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "n": 10000,
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "precision": "GPU float32",
+  "best_epoch": 55,
+  "reference_run": "E25_four_stages_seed42",
+  "reference_predictions_sha256": "cafa22226e63df7968f61f7ad5d8a9297d769fe6dbf6a5c4cf67a09d72d88589",
+  "frozen_at": "2026-11-28T17:31:37.776405+08:00"
+}

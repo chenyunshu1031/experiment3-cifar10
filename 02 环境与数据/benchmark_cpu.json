@@ -1,0 +1,33 @@
+{
+  "device": "CPU",
+  "torch": "2.11.0+cpu",
+  "torchvision": null,
+  "cuda": null,
+  "cudnn": null,
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "scope": "CIFAR-10 resident uint8 data; transformed batch, train or validation, metrics, synchronization. Excludes initial loading, checkpoint I/O and report generation.",
+  "amp": false,
+  "cases": [
+    {
+      "case": "cnn32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 288746,
+      "train_steps_per_repeat": 10,
+      "val_steps_per_repeat": 5,
+      "train_s_per_batch": [
+        0.0594838199998776,
+        0.058725520000007234,
+        0.06711474000003363
+      ],
+      "val_s_per_batch": [
+        0.01754088000016054,
+        0.01903286000015214,
+        0.01860610000003362
+      ],
+      "estimated_epoch_s": 21.53369983995799,
+      "peak_allocated_mib": null,
+      "peak_reserved_mib": null
+    }
+  ]
+}

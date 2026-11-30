@@ -1,0 +1,482 @@
+{
+  "test_source": "CIFAR-10 official test batch",
+  "n": 10000,
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "models": {
+    "E01_cnn32_seed42": {
+      "seed": 42,
+      "architecture": "cnn32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "706db51bd601a68d926c4c9c0df88dc7e5d5c47554c19b8e75e425a8732eb82f",
+      "temperature": 1.5118191938563734
+    },
+    "E15_E01_cnn32_seed42_seed2026": {
+      "seed": 2026,
+      "architecture": "cnn32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "779f50d3cfed8c6cc8643c7a787b81c5b293ed4031b863d4aef2de5156657f4a",
+      "temperature": null
+    },
+    "E15_E01_cnn32_seed42_seed3407": {
+      "seed": 3407,
+      "architecture": "cnn32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "4988b6c809660deebaf7f0a43b1daae1abb50a99aef60fab97ae84bd5b2939e8",
+      "temperature": null
+    },
+    "E13_transfer_pretrained_seed42": {
+      "seed": 42,
+      "architecture": "transfer96",
+      "input_size": 96,
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "checkpoint_sha256": "9eea8496f17b3158af56bc8e1dd1dd41142c083ff763056c7d76b0b24f12b32e",
+      "temperature": 1.832365987184308
+    },
+    "E15_E13_transfer_pretrained_seed42_seed2026": {
+      "seed": 2026,
+      "architecture": "transfer96",
+      "input_size": 96,
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "checkpoint_sha256": "af4dab3b3ccf87d59b0d817697041a0f262f10905dff0a7282fbed1477227fc1",
+      "temperature": null
+    },
+    "E15_E13_transfer_pretrained_seed42_seed3407": {
+      "seed": 3407,
+      "architecture": "transfer96",
+      "input_size": 96,
+      "normalization": {
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ]
+      },
+      "checkpoint_sha256": "ffb2eb5a68af77294b671c0931f21e16b7b1afdc9ae76dff5c2ea1f71f407971",
+      "temperature": null
+    },
+    "E02_resnet32_seed42": {
+      "seed": 42,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "abb35d9dfe3b358839a9725bac80816459b615e69c5d1a1e2bce5a1a6f5060e9",
+      "temperature": null
+    },
+    "E10_R00_seed2026": {
+      "seed": 2026,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "ee77126773f451053585961e5622fbc7ea3006ba6917049bfe61fb124b3e6cdb",
+      "temperature": null
+    },
+    "E10_R00_seed3407": {
+      "seed": 3407,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "7dd57d934bd84ef9678d2c8bd1afd99ce9405773808b95ed490bd014d5e08d85",
+      "temperature": null
+    },
+    "E07_erase_seed42": {
+      "seed": 42,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "162e56d15c27f95db910e98b71c7a64e9cf7a6b67b207bc4d27d4d8387089a4d",
+      "temperature": null
+    },
+    "E10_R01_seed2026": {
+      "seed": 2026,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "7b0eec8615036f97e2925c641e72bc2a1f761090c5a666a411d74524639d01d6",
+      "temperature": null
+    },
+    "E10_R01_seed3407": {
+      "seed": 3407,
+      "architecture": "resnet32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "ea73926b7446eeac7e5f5727b9decd784fc80c7e4e2583a2bd2ed5fdb59634ab",
+      "temperature": null
+    },
+    "E09_R10_seed42": {
+      "seed": 42,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "393b803fd183a6576da7c5e7a6c0c7a5d2f0e95ced1366794a121eac4c0c4bf0",
+      "temperature": null
+    },
+    "E10_R10_seed2026": {
+      "seed": 2026,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "1d22fe7396c4f48a8460c97d6ee42093d627ddbe41cc6b8f6c1e95376eb0fa8e",
+      "temperature": null
+    },
+    "E10_R10_seed3407": {
+      "seed": 3407,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "fbc220fb46c19bfec83b12b36ad4d06b1e331e1dd05b87a355a99a6d0afdbb38",
+      "temperature": null
+    },
+    "E10_R11_seed42": {
+      "seed": 42,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "bd715c415f9213c3978fcad00c0727870083102755ac948bddda590a9c014c34",
+      "temperature": null
+    },
+    "E10_R11_seed2026": {
+      "seed": 2026,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "2fb7afab1116ea1020b4bd517adf411d517ffb20cd1ebf8164ad60b07a2dd850",
+      "temperature": null
+    },
+    "E10_R11_seed3407": {
+      "seed": 3407,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "8fb12372f2a63eed763881a32368a1a004fe0ed0512d27cb1988d1b513274bec",
+      "temperature": null
+    },
+    "E11_combo_seed42": {
+      "seed": 42,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "5146204fe29fb50f9b1a79c4860da46f29a60b887fc1cc1c741ad2534bc2159c",
+      "temperature": 0.760199634872284
+    },
+    "E11_combo_CE_seed42": {
+      "seed": 42,
+      "architecture": "se32",
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.491694735754,
+          0.482434832091,
+          0.446646886319
+        ],
+        "std": [
+          0.247026791569,
+          0.243428572848,
+          0.261467662494
+        ]
+      },
+      "checkpoint_sha256": "167ac99e5221aa7b26c128f3709b8e4a860a15b87c4480c8a756f77601ec9992",
+      "temperature": 1.481954599402415
+    }
+  },
+  "replication_groups": {
+    "E01_cnn32_seed42": [
+      "E01_cnn32_seed42",
+      "E15_E01_cnn32_seed42_seed2026",
+      "E15_E01_cnn32_seed42_seed3407"
+    ],
+    "E13_transfer_pretrained_seed42": [
+      "E13_transfer_pretrained_seed42",
+      "E15_E13_transfer_pretrained_seed42_seed2026",
+      "E15_E13_transfer_pretrained_seed42_seed3407"
+    ]
+  },
+  "factorial_groups": {
+    "R00": [
+      "E02_resnet32_seed42",
+      "E10_R00_seed2026",
+      "E10_R00_seed3407"
+    ],
+    "R01": [
+      "E07_erase_seed42",
+      "E10_R01_seed2026",
+      "E10_R01_seed3407"
+    ],
+    "R10": [
+      "E09_R10_seed42",
+      "E10_R10_seed2026",
+      "E10_R10_seed3407"
+    ],
+    "R11": [
+      "E10_R11_seed42",
+      "E10_R11_seed2026",
+      "E10_R11_seed3407"
+    ]
+  },
+  "primary_model": "E13_transfer_pretrained_seed42",
+  "primary_seed": 42,
+  "precision": "GPU float32, float64 probability metrics",
+  "gate": {
+    "threshold": 0.8,
+    "temperature": 1.832365987184308,
+    "random_control_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "rule": "Arithmetic mean of original and flipped probabilities after temperature scaling"
+  },
+  "stress": {
+    "conditions": [
+      [
+        "noise",
+        0.1
+      ],
+      [
+        "blur",
+        1.5
+      ],
+      [
+        "occlusion",
+        12
+      ]
+    ],
+    "rng_seed": 20261125,
+    "rule": "Same Gaussian field or center across strengths and models. Occlusion fill 0.5.",
+    "runs": {
+      "R00": "E02_resnet32_seed42",
+      "R01": "E07_erase_seed42",
+      "R10": "E09_R10_seed42",
+      "R11": "E10_R11_seed42"
+    }
+  },
+  "metrics": {
+    "accuracy": "argmax correct / n",
+    "class_accuracy": "correct for class / actual in class",
+    "confusion_axes": "true rows, predicted columns",
+    "NLL": "mean negative log probability of true class",
+    "Brier": "mean per-sample sum of ten class squared errors",
+    "ECE": "15 fixed equal-width confidence bins"
+  },
+  "frozen_at": "2026-11-25T21:45:13+08:00"
+}

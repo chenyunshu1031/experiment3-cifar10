@@ -1,0 +1,59 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T23:08:20+08:00",
+  "active": null,
+  "completed": [
+    "PSAFM pilot"
+  ],
+  "runs": {
+    "E43_eca_seed2026": {
+      "run": "E43_eca_seed2026",
+      "best_epoch": 55,
+      "val_accuracy": 0.9485,
+      "val_loss": 0.19555775475502013,
+      "epochs": 60,
+      "seconds": 2460.6316141
+    },
+    "E43_eca_seed3407": {
+      "run": "E43_eca_seed3407",
+      "best_epoch": 57,
+      "val_accuracy": 0.949,
+      "val_loss": 0.20332168853282928,
+      "epochs": 60,
+      "seconds": 2451.6410683
+    },
+    "E43_psafm_seed42": {
+      "run": "E43_psafm_seed42",
+      "best_epoch": 52,
+      "val_accuracy": 0.95025,
+      "val_loss": 0.20342944860458373,
+      "epochs": 60,
+      "seconds": 2635.7209719999987
+    },
+    "E43_psafm_seed2026": {
+      "run": "E43_psafm_seed2026",
+      "best_epoch": 60,
+      "val_accuracy": 0.946,
+      "val_loss": 0.21987853360176085,
+      "epochs": 60,
+      "seconds": 2676.344486700001
+    },
+    "E43_psafm_seed3407": {
+      "run": "E43_psafm_seed3407",
+      "best_epoch": 57,
+      "val_accuracy": 0.948,
+      "val_loss": 0.22063461470603943,
+      "epochs": 60,
+      "seconds": 2660.3145643000016
+    }
+  },
+  "decisions": {
+    "PSAFM pilot": {
+      "advance": true,
+      "clean_delta_pp": 0.375,
+      "occlusion_12_delta_pp": 0.625,
+      "rule": "Clean >= +0.25 pp, or clean >= -0.25 pp and 12x12 occlusion >= +1.0 pp."
+    }
+  },
+  "additional_interaction": false
+}

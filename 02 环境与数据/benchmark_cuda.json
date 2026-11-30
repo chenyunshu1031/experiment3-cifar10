@@ -1,0 +1,117 @@
+{
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.7.1+cu118",
+  "torchvision": "0.22.1+cu118",
+  "cuda": "11.8",
+  "cudnn": 90100,
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "scope": "CIFAR-10 resident uint8 data; transformed batch, train or validation, metrics, synchronization. Excludes initial loading, checkpoint I/O and report generation.",
+  "amp": true,
+  "cases": [
+    {
+      "case": "cnn32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 288746,
+      "train_steps_per_repeat": 30,
+      "val_steps_per_repeat": 15,
+      "train_s_per_batch": [
+        0.016951546666666702,
+        0.017049420000000027,
+        0.016941923333333324
+      ],
+      "val_s_per_batch": [
+        0.001032846666666624,
+        0.0010601000000000009,
+        0.0009882866666667193
+      ],
+      "estimated_epoch_s": 5.999995520000011,
+      "peak_allocated_mib": 247.89794921875,
+      "peak_reserved_mib": 278.0
+    },
+    {
+      "case": "resnet32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 11173962,
+      "train_steps_per_repeat": 30,
+      "val_steps_per_repeat": 15,
+      "train_s_per_batch": [
+        0.11817463333333335,
+        0.11601197666666672,
+        0.11669786333333339
+      ],
+      "val_s_per_batch": [
+        0.010004939999999962,
+        0.00955289999999991,
+        0.009908366666666524
+      ],
+      "estimated_epoch_s": 41.39471562666668,
+      "peak_allocated_mib": 576.8173828125,
+      "peak_reserved_mib": 628.0
+    },
+    {
+      "case": "se32",
+      "size": 32,
+      "batch": 128,
+      "parameters": 11218502,
+      "train_steps_per_repeat": 30,
+      "val_steps_per_repeat": 15,
+      "train_s_per_batch": [
+        0.12083841666666663,
+        0.1205222333333334,
+        0.12114766333333324
+      ],
+      "val_s_per_batch": [
+        0.010437200000000028,
+        0.010455513333333262,
+        0.010441666666666549
+      ],
+      "estimated_epoch_s": 42.86925599999998,
+      "peak_allocated_mib": 608.28466796875,
+      "peak_reserved_mib": 670.0
+    },
+    {
+      "case": "transfer96",
+      "size": 96,
+      "batch": 64,
+      "parameters": 11181642,
+      "train_steps_per_repeat": 30,
+      "val_steps_per_repeat": 15,
+      "train_s_per_batch": [
+        0.042283430000000045,
+        0.042345700000000146,
+        0.04260714666666677
+      ],
+      "val_s_per_batch": [
+        0.0037153933333333574,
+        0.003859286666666624,
+        0.0037527400000001874
+      ],
+      "estimated_epoch_s": 30.047795420000117,
+      "peak_allocated_mib": 434.93701171875,
+      "peak_reserved_mib": 480.0
+    },
+    {
+      "case": "transfer224",
+      "size": 224,
+      "batch": 32,
+      "parameters": 11181642,
+      "train_steps_per_repeat": 30,
+      "val_steps_per_repeat": 15,
+      "train_s_per_batch": [
+        0.13051616000000005,
+        0.13063987000000002,
+        0.13012727000000007
+      ],
+      "val_s_per_batch": [
+        0.01067619333333359,
+        0.0106607999999999,
+        0.010591233333333132
+      ],
+      "estimated_epoch_s": 184.96883712000005,
+      "peak_allocated_mib": 671.17919921875,
+      "peak_reserved_mib": 766.0
+    }
+  ]
+}

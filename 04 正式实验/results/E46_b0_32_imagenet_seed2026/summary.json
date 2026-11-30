@@ -1,0 +1,89 @@
+{
+  "scope": "formal training and val_select evaluation",
+  "config": {
+    "seed": 2026,
+    "model": "transfer96",
+    "epochs": 12,
+    "batch_size": 64,
+    "lr": 0.001,
+    "warmup_epochs": 5,
+    "optimizer": "AdamW",
+    "momentum": 0.9,
+    "weight_decay": 0.01,
+    "augment": "basic",
+    "loss": "cross_entropy",
+    "scheduler": "transfer_cosine",
+    "precision": "fp16_amp",
+    "torch": "2.7.1+cu118",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": 32,
+    "freeze_epochs": 2,
+    "backbone_lr": 0.0003,
+    "pretrained": true,
+    "weight_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+    "transfer_family": "efficientnet_b0"
+  },
+  "epochs_completed": 12,
+  "best_epoch": 11,
+  "best_val": {
+    "loss": 0.5544837198257446,
+    "accuracy": 0.8035,
+    "n": 4000,
+    "n_correct": 3214
+  },
+  "last_epoch": {
+    "epoch": 12,
+    "learning_rate": 0.0001,
+    "train_loss": 0.5363991973876953,
+    "train_accuracy": 0.8108888888888889,
+    "val_loss": 0.5642507376670838,
+    "val_accuracy": 0.801,
+    "train_n": 45000,
+    "val_n": 4000,
+    "seconds": 40.63673460000001,
+    "backbone_learning_rate": 2.9999999999999997e-05,
+    "backbone_frozen": 0
+  },
+  "elapsed_train_val_seconds": 442.8954214,
+  "peak_allocated_mib": 308.67919921875,
+  "parameter_count": 4020358,
+  "best_sha256": "2fd7b08c6e63fb6ea8a0d2bee5d2bbf8362b8ee6a9a2284a261434c7b38d4912",
+  "reload_verified": true,
+  "transfer_checkpoints": {
+    "frozen_head": {
+      "file": "frozen_head_best.pt",
+      "sha256": "f6ff6204e121a4e501b1c1563844c307901b88306a320c04642d2ce50f684ffd",
+      "epoch": 2,
+      "val": {
+        "loss": 1.5051444263458251,
+        "accuracy": 0.473,
+        "n": 4000,
+        "n_correct": 1892
+      }
+    },
+    "unfrozen": {
+      "file": "unfrozen_best.pt",
+      "sha256": "2fd7b08c6e63fb6ea8a0d2bee5d2bbf8362b8ee6a9a2284a261434c7b38d4912",
+      "epoch": 11,
+      "val": {
+        "loss": 0.5544837198257446,
+        "accuracy": 0.8035,
+        "n": 4000,
+        "n_correct": 3214
+      }
+    }
+  }
+}

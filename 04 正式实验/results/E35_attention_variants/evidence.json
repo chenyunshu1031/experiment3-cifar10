@@ -1,0 +1,108 @@
+{
+  "scope": "60 epochs, CIFAR ResNet-18, original split, seed 42, no random erasing.",
+  "rows": {
+    "no_attention": {
+      "run": "E02_resnet32_seed42",
+      "best_epoch": 57,
+      "val_accuracy": 0.9465,
+      "val_loss": 0.20716829204559326,
+      "epochs": 60,
+      "seconds": 2452.4250227999996,
+      "parameters": 11173962,
+      "checkpoint_sha256": "abb35d9dfe3b358839a9725bac80816459b615e69c5d1a1e2bce5a1a6f5060e9",
+      "validation_correct": 3786,
+      "peak_memory_mib": 579.1318359375
+    },
+    "SE16": {
+      "run": "E09_R10_seed42",
+      "best_epoch": 54,
+      "val_accuracy": 0.9455,
+      "val_loss": 0.208935467004776,
+      "epochs": 60,
+      "seconds": 3425.4732755,
+      "parameters": 11218502,
+      "checkpoint_sha256": "393b803fd183a6576da7c5e7a6c0c7a5d2f0e95ced1366794a121eac4c0c4bf0",
+      "validation_correct": 3782,
+      "peak_memory_mib": 605.09912109375
+    },
+    "SE8": {
+      "run": "E09_SE8_seed42",
+      "best_epoch": 60,
+      "val_accuracy": 0.94325,
+      "val_loss": 0.21072809734940529,
+      "epochs": 60,
+      "seconds": 2494.0387883000008,
+      "parameters": 11262082,
+      "checkpoint_sha256": "73b3d802959ea546cb7a8b800486d38bbed3008cf49bc23a029dbe3fe504be9e",
+      "validation_correct": 3773,
+      "peak_memory_mib": 605.58349609375
+    },
+    "ECA": {
+      "run": "E35_eca_seed42",
+      "best_epoch": 56,
+      "val_accuracy": 0.9475,
+      "val_loss": 0.22971402716636657,
+      "epochs": 60,
+      "seconds": 2465.4822641,
+      "parameters": 11173980,
+      "checkpoint_sha256": "d4425732f2e5e68653cec1795aa42bf3c9685f14d0502cb848179f387bdf508d",
+      "validation_correct": 3790,
+      "peak_memory_mib": 604.607421875
+    },
+    "CBAM": {
+      "run": "E35_cbam_seed42",
+      "best_epoch": 56,
+      "val_accuracy": 0.9435,
+      "val_loss": 0.22134438049793242,
+      "epochs": 60,
+      "seconds": 2757.5900026999975,
+      "parameters": 11218894,
+      "checkpoint_sha256": "e93aa8982addf2bc5d35987e8dd8693c83c84510d9ac60f14474cf7f0c5b5718",
+      "validation_correct": 3774,
+      "peak_memory_mib": 640.20556640625
+    }
+  },
+  "rank": [
+    "ECA",
+    "no_attention",
+    "SE16",
+    "CBAM",
+    "SE8"
+  ],
+  "paired_vs_no_attention": {
+    "SE16": {
+      "corrected": 92,
+      "new_errors": 96,
+      "difference_pp": -0.1
+    },
+    "SE8": {
+      "corrected": 90,
+      "new_errors": 103,
+      "difference_pp": -0.325
+    },
+    "ECA": {
+      "corrected": 94,
+      "new_errors": 90,
+      "difference_pp": 0.1
+    },
+    "CBAM": {
+      "corrected": 83,
+      "new_errors": 95,
+      "difference_pp": -0.3
+    }
+  },
+  "stage_widths": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "eca_kernel_sizes": [
+    3,
+    5,
+    5,
+    5
+  ],
+  "cbam_channel_ratio": 16,
+  "cbam_spatial_kernel": 7
+}

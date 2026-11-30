@@ -1,0 +1,83 @@
+{
+  "seed": 20261124,
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "counts": {
+    "train": 45000,
+    "val_select": 4000,
+    "val_cal": 1000,
+    "test": 10000
+  },
+  "per_class": {
+    "train": [
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500,
+      4500
+    ],
+    "val_select": [
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400,
+      400
+    ],
+    "val_cal": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "test": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000,
+      1000
+    ]
+  },
+  "training_indices_partitioned_without_overlap": true,
+  "split_regenerated_from_verified_archive": true,
+  "validation_resolution_pp_per_image": 0.025,
+  "bootstrap_scope": "Same validation images, fixed selected checkpoints, stratified over true classes. No training-seed variation.",
+  "bootstrap_repeats": 20000,
+  "four_vs_original": {
+    "difference_pp": 2.0,
+    "stratified_bootstrap_95_pp": [
+      1.0250000000000001,
+      3.0
+    ],
+    "new_correct": 240,
+    "new_wrong": 160
+  },
+  "wide_vs_four": {
+    "difference_pp": 0.17500000000000002,
+    "stratified_bootstrap_95_pp": [
+      -0.7250000000000001,
+      1.075
+    ],
+    "new_correct": 172,
+    "new_wrong": 165
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "model": "cnn32",
+  "epochs": 60,
+  "batch_size": 128,
+  "lr": 0.05,
+  "warmup_epochs": 5,
+  "optimizer": "SGD",
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "augment": "erase",
+  "loss": "cross_entropy",
+  "scheduler": "warmup_cosine",
+  "precision": "fp16_amp",
+  "torch": "2.7.1+cu118",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "normalization": {
+    "mean": [
+      0.491694735754,
+      0.482434832091,
+      0.446646886319
+    ],
+    "std": [
+      0.247026791569,
+      0.243428572848,
+      0.261467662494
+    ]
+  },
+  "cnn_widths": [
+    32,
+    64,
+    128,
+    128
+  ]
+}

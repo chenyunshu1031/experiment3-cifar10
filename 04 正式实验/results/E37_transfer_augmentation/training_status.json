@@ -1,0 +1,42 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T03:46:34+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E37_erase_seed42": {
+      "run": "E37_erase_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.95525,
+      "val_loss": 0.14327663585543632,
+      "epochs": 12,
+      "seconds": 674.2518416
+    },
+    "E37_cutmix_seed42": {
+      "run": "E37_cutmix_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.9615,
+      "val_loss": 0.13152722871303557,
+      "epochs": 12,
+      "seconds": 680.4945326
+    },
+    "E37_mixup_seed42": {
+      "run": "E37_mixup_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.96225,
+      "val_loss": 0.12651294147968292,
+      "epochs": 12,
+      "seconds": 678.9782283999999
+    },
+    "E37_randaugment_seed42": {
+      "run": "E37_randaugment_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.96175,
+      "val_loss": 0.12515444391965866,
+      "epochs": 12,
+      "seconds": 726.4171790000003
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

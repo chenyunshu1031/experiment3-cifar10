@@ -1,0 +1,31 @@
+{
+  "cosine": {
+    "run": "E31_efficientnet_b0_seed42",
+    "best_epoch": 12,
+    "val_accuracy": 0.9605,
+    "val_loss": 0.15099414291977883,
+    "epochs": 12,
+    "seconds": 664.5990714999999,
+    "time_to_threshold": {
+      "94%": 213.0623836,
+      "95%": 343.9120687,
+      "96%": 664.5990714999999
+    }
+  },
+  "plateau": {
+    "run": "E36_plateau_seed42",
+    "best_epoch": 10,
+    "val_accuracy": 0.956,
+    "val_loss": 0.16879214587807656,
+    "epochs": 12,
+    "seconds": 676.7947837,
+    "time_to_threshold": {
+      "94%": 213.27466760000001,
+      "95%": 544.2763922,
+      "96%": null
+    }
+  },
+  "plateau_reduced_lr_before_epochs": [
+    10
+  ]
+}

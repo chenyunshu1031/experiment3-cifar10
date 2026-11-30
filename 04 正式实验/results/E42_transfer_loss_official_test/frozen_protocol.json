@@ -1,0 +1,27 @@
+{
+  "n": 10000,
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "precision": "GPU float32, one unaugmented view",
+  "run": "E38_smoothing005_seed42",
+  "checkpoint_sha256": "4ddd6b7c70e3862621f625c298a4a9fe57812fcf076d30b9a0bb442c450988f8",
+  "best_epoch": 12,
+  "validation_accuracy_fp32": 0.963,
+  "reference_run": "E31_efficientnet_b0_seed42",
+  "reference_checkpoint_sha256": "5d56d3d4fa9308201210484566bcc8aea4f02277410df1eb2ef58a7fc05f5059",
+  "validation_evidence_sha256": "49946876f53f8d3ddcf65f6ba838ec2dd011705a7e798d028c77d59e4d491f0b",
+  "reference_protocol_sha256": "32d6f01ef501cf83561ac937df6ce01c5d6339e7844d32c1a579cd8c188307c6",
+  "selection_rule": "E41 three paired validation improvements; fix seed 42 to match the previously frozen E31 seed.",
+  "frozen_at": "2026-11-29T19:03:42.829247+08:00"
+}

@@ -1,0 +1,28 @@
+{
+  "ordinary": {
+    "run": "E36_ema_seed42",
+    "best_epoch": 12,
+    "val_accuracy": 0.9605,
+    "val_loss": 0.15099414291977883,
+    "epochs": 12,
+    "seconds": 743.3621657
+  },
+  "ema": {
+    "epoch": 9,
+    "val": {
+      "loss": 0.13829132336378097,
+      "accuracy": 0.96,
+      "n": 4000,
+      "n_correct": 3840
+    },
+    "sha256": "531731db562dbf6028344e28cbe867a783f22502e38c6583337d4e63911a1036"
+  },
+  "corrected": 31,
+  "new_errors": 33,
+  "difference_pp": -0.05,
+  "mean_adjacent_change_pp": {
+    "val_accuracy": 0.6277777777777777,
+    "ema_val_accuracy": 0.4416666666666649
+  },
+  "ema_eval_seconds": 4.982892600000014
+}

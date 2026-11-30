@@ -1,0 +1,56 @@
+{
+  "verified_runs": 40,
+  "full_trainings_with_reloaded_predictions": 26,
+  "winner": {
+    "frozen_winner": "E13_transfer_pretrained_seed42",
+    "selection_seed": 42,
+    "runs": {
+      "E01_cnn32_seed42": [
+        "E01_cnn32_seed42",
+        "E15_E01_cnn32_seed42_seed2026",
+        "E15_E01_cnn32_seed42_seed3407"
+      ],
+      "E13_transfer_pretrained_seed42": [
+        "E13_transfer_pretrained_seed42",
+        "E15_E13_transfer_pretrained_seed42_seed2026",
+        "E15_E13_transfer_pretrained_seed42_seed3407"
+      ]
+    },
+    "seeds": [
+      42,
+      2026,
+      3407
+    ],
+    "mean_sd": {
+      "E01_cnn32_seed42": [
+        0.896,
+        0.004175823272122565
+      ],
+      "E13_transfer_pretrained_seed42": [
+        0.95325,
+        0.0007499999999999729
+      ]
+    },
+    "paired_differences": [
+      0.0625,
+      0.055749999999999966,
+      0.05349999999999999
+    ]
+  },
+  "verified_stages": [
+    "E01/E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E10_repeat",
+    "E11",
+    "E12/E13/E14",
+    "E15",
+    "E18"
+  ]
+}

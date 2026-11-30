@@ -1,0 +1,256 @@
+﻿dataset,model,seed,temperature,bin,left,right,n,correct,errors,mean_confidence,accuracy,source
+val_select FP32,CE,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,4,0.26666666666666666,0.3333333333333333,4,1,3,0.3177979472876283,0.25,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,5,0.3333333333333333,0.4,5,3,2,0.3763713902133026,0.6,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,6,0.4,0.4666666666666667,7,6,1,0.4351340156865828,0.8571428571428571,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,7,0.4666666666666667,0.5333333333333333,19,11,8,0.5026222105558721,0.5789473684210527,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,8,0.5333333333333333,0.6,20,11,9,0.5626058023811067,0.55,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,9,0.6,0.6666666666666666,47,25,22,0.6350837141032828,0.5319148936170213,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,10,0.6666666666666666,0.7333333333333333,28,17,11,0.7004658264518145,0.6071428571428571,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,11,0.7333333333333333,0.8,39,27,12,0.7717040916436623,0.6923076923076923,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,12,0.8,0.8666666666666667,40,30,10,0.8352395170318564,0.75,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,13,0.8666666666666667,0.9333333333333333,80,55,25,0.9039105591384544,0.6875,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,CE,42,1,14,0.9333333333333333,1.0,3711,3656,55,0.9979587070884582,0.9851791969819456,04 正式实验/results/E38_transfer_losses/cross_entropy_val_predictions.npz
+val_select FP32,LS005,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,4,0.26666666666666666,0.3333333333333333,3,1,2,0.2921091534002695,0.3333333333333333,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,5,0.3333333333333333,0.4,9,4,5,0.35493763122305017,0.4444444444444444,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,6,0.4,0.4666666666666667,22,9,13,0.4421478456816249,0.4090909090909091,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,7,0.4666666666666667,0.5333333333333333,35,21,14,0.5054261443053547,0.6,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,8,0.5333333333333333,0.6,44,25,19,0.5623317987605602,0.5681818181818182,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,9,0.6,0.6666666666666666,44,29,15,0.6279985445290026,0.6590909090909091,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,10,0.6666666666666666,0.7333333333333333,51,41,10,0.6980199158182633,0.803921568627451,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,11,0.7333333333333333,0.8,66,49,17,0.770254087255915,0.7424242424242424,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,12,0.8,0.8666666666666667,108,88,20,0.8382830072067299,0.8148148148148148,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,13,0.8666666666666667,0.9333333333333333,535,517,18,0.9147670767545336,0.9663551401869159,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,LS005,42,1,14,0.9333333333333333,1.0,3083,3068,15,0.9605513533721547,0.9951346091469349,04 正式实验/results/E38_transfer_losses/label_smoothing_val_predictions.npz
+val_select FP32,Focal2,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,4,0.26666666666666666,0.3333333333333333,2,1,1,0.3115796343444572,0.5,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,5,0.3333333333333333,0.4,12,6,6,0.37881758487631273,0.5,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,6,0.4,0.4666666666666667,13,1,12,0.43010933395269163,0.07692307692307693,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,7,0.4666666666666667,0.5333333333333333,55,28,27,0.5053762832367428,0.509090909090909,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,8,0.5333333333333333,0.6,56,34,22,0.5703129232123124,0.6071428571428571,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,9,0.6,0.6666666666666666,67,44,23,0.6382715428472318,0.6567164179104478,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,10,0.6666666666666666,0.7333333333333333,68,52,16,0.7037533030689872,0.7647058823529411,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,11,0.7333333333333333,0.8,84,66,18,0.7706200997710381,0.7857142857142857,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,12,0.8,0.8666666666666667,141,120,21,0.837056267338333,0.851063829787234,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,13,0.8666666666666667,0.9333333333333333,234,220,14,0.9052274183955856,0.9401709401709402,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,Focal2,42,1,14,0.9333333333333333,1.0,3268,3252,16,0.9903341539492287,0.9951040391676866,04 正式实验/results/E38_transfer_losses/focal_val_predictions.npz
+val_select FP32,CE,2026,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,4,0.26666666666666666,0.3333333333333333,2,0,2,0.31100564036073036,0.0,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,5,0.3333333333333333,0.4,3,2,1,0.3633069323775204,0.6666666666666666,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,6,0.4,0.4666666666666667,5,3,2,0.44745340235395714,0.6,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,7,0.4666666666666667,0.5333333333333333,25,11,14,0.503540738101231,0.44,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,8,0.5333333333333333,0.6,26,18,8,0.5698563577870257,0.6923076923076923,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,9,0.6,0.6666666666666666,32,17,15,0.6283272455744556,0.53125,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,10,0.6666666666666666,0.7333333333333333,35,26,9,0.7026022774528758,0.7428571428571429,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,11,0.7333333333333333,0.8,39,21,18,0.7696043689136038,0.5384615384615384,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,12,0.8,0.8666666666666667,51,32,19,0.8358599709061334,0.6274509803921569,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,13,0.8666666666666667,0.9333333333333333,77,61,16,0.9055536092981069,0.7922077922077922,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,CE,2026,1,14,0.9333333333333333,1.0,3705,3646,59,0.9976847906954868,0.9840755735492578,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,3,0.2,0.26666666666666666,1,1,0,0.2608570016120823,1.0,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,4,0.26666666666666666,0.3333333333333333,2,0,2,0.3185434983900783,0.0,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,5,0.3333333333333333,0.4,5,1,4,0.3590886184218608,0.2,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,6,0.4,0.4666666666666667,24,15,9,0.4376605171413839,0.625,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,7,0.4666666666666667,0.5333333333333333,35,24,11,0.4971628887248727,0.6857142857142857,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,8,0.5333333333333333,0.6,52,24,28,0.5625751325436308,0.46153846153846156,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,9,0.6,0.6666666666666666,41,21,20,0.6304294872663518,0.5121951219512195,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,10,0.6666666666666666,0.7333333333333333,40,32,8,0.6947622583774327,0.8,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,11,0.7333333333333333,0.8,53,43,10,0.7661238418727446,0.8113207547169812,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,12,0.8,0.8666666666666667,109,93,16,0.8366630839059563,0.8532110091743119,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,13,0.8666666666666667,0.9333333333333333,514,489,25,0.9134850070554731,0.9513618677042801,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,LS005,2026,1,14,0.9333333333333333,1.0,3124,3107,17,0.9623689956508172,0.9945582586427657,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed2026_val_predictions.npz
+val_select FP32,CE,3407,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,4,0.26666666666666666,0.3333333333333333,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,5,0.3333333333333333,0.4,1,0,1,0.35677613939557745,0.0,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,6,0.4,0.4666666666666667,10,3,7,0.4289045147692672,0.3,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,7,0.4666666666666667,0.5333333333333333,30,13,17,0.5019577229294002,0.43333333333333335,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,8,0.5333333333333333,0.6,30,12,18,0.5631257422242046,0.4,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,9,0.6,0.6666666666666666,25,15,10,0.6376522848604186,0.6,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,10,0.6666666666666666,0.7333333333333333,37,24,13,0.6949465877194532,0.6486486486486487,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,11,0.7333333333333333,0.8,49,31,18,0.7689543019485274,0.6326530612244898,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,12,0.8,0.8666666666666667,54,39,15,0.82975497167718,0.7222222222222222,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,13,0.8666666666666667,0.9333333333333333,98,79,19,0.9011140563145038,0.8061224489795918,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,CE,3407,1,14,0.9333333333333333,1.0,3666,3613,53,0.9976084044961844,0.9855428259683578,04 正式实验/results/E41_transfer_loss_repeats/cross_entropy_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,4,0.26666666666666666,0.3333333333333333,3,0,3,0.28817823874592885,0.0,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,5,0.3333333333333333,0.4,5,1,4,0.3484736164174899,0.2,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,6,0.4,0.4666666666666667,17,8,9,0.4342435919715136,0.47058823529411764,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,7,0.4666666666666667,0.5333333333333333,46,21,25,0.49914812681376713,0.45652173913043476,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,8,0.5333333333333333,0.6,36,20,16,0.5623496487056708,0.5555555555555556,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,9,0.6,0.6666666666666666,38,25,13,0.6374339936389294,0.6578947368421053,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,10,0.6666666666666666,0.7333333333333333,46,30,16,0.7017549744991863,0.6521739130434783,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,11,0.7333333333333333,0.8,54,41,13,0.7711207313949244,0.7592592592592593,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,12,0.8,0.8666666666666667,91,76,15,0.8328605678485091,0.8351648351648352,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,13,0.8666666666666667,0.9333333333333333,446,420,26,0.9120397312478243,0.9417040358744395,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+val_select FP32,LS005,3407,1,14,0.9333333333333333,1.0,3218,3203,15,0.9625835847754312,0.9953387197016781,04 正式实验/results/E41_transfer_loss_repeats/label_smoothing_seed3407_val_predictions.npz
+official FP32,CE,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,4,0.26666666666666666,0.3333333333333333,3,1,2,0.3031526089990261,0.3333333333333333,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,5,0.3333333333333333,0.4,8,3,5,0.3762378357546086,0.375,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,6,0.4,0.4666666666666667,13,5,8,0.43487140889563797,0.38461538461538464,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,7,0.4666666666666667,0.5333333333333333,48,17,31,0.5054594434161915,0.3541666666666667,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,8,0.5333333333333333,0.6,62,37,25,0.5653972175895993,0.5967741935483871,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,9,0.6,0.6666666666666666,90,51,39,0.6340455272026398,0.5666666666666667,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,10,0.6666666666666666,0.7333333333333333,76,37,39,0.6969136906473201,0.4868421052631579,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,11,0.7333333333333333,0.8,103,73,30,0.7642069419907191,0.7087378640776699,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,12,0.8,0.8666666666666667,142,94,48,0.8359407923515592,0.6619718309859155,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,13,0.8666666666666667,0.9333333333333333,218,165,53,0.9035733015257026,0.7568807339449541,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,CE,42,1,14,0.9333333333333333,1.0,9237,9069,168,0.997630289571578,0.9818122767132186,04 正式实验/results/E31_transfer_families/official_predictions.npz
+official FP32,LS005,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,3,0.2,0.26666666666666666,1,1,0,0.2624048064299848,1.0,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,4,0.26666666666666666,0.3333333333333333,13,5,8,0.31457228825343375,0.38461538461538464,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,5,0.3333333333333333,0.4,18,5,13,0.3697373746195333,0.2777777777777778,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,6,0.4,0.4666666666666667,49,25,24,0.4334061811309202,0.5102040816326531,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,7,0.4666666666666667,0.5333333333333333,93,45,48,0.4996183065596892,0.4838709677419355,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,8,0.5333333333333333,0.6,100,58,42,0.5704411586960806,0.58,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,9,0.6,0.6666666666666666,122,68,54,0.6373070398657925,0.5573770491803278,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,10,0.6666666666666666,0.7333333333333333,163,103,60,0.7010506567051673,0.6319018404907976,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,11,0.7333333333333333,0.8,160,127,33,0.7698013432567742,0.79375,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,12,0.8,0.8666666666666667,276,232,44,0.8373101238033138,0.8405797101449275,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,13,0.8666666666666667,0.9333333333333333,1358,1299,59,0.9123876013377804,0.9565537555228277,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+official FP32,LS005,42,1,14,0.9333333333333333,1.0,7647,7601,46,0.9602137780538095,0.9939845691120701,04 正式实验/results/E42_transfer_loss_official_test/official_predictions.npz
+validation E44 FP32,LS005,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,4,0.26666666666666666,0.3333333333333333,3,1,2,0.2921091534002695,0.3333333333333333,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,5,0.3333333333333333,0.4,9,4,5,0.35493763122305017,0.4444444444444444,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,6,0.4,0.4666666666666667,22,9,13,0.4421478456816249,0.4090909090909091,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,7,0.4666666666666667,0.5333333333333333,35,21,14,0.5054261443053547,0.6,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,8,0.5333333333333333,0.6,44,25,19,0.5623317987605602,0.5681818181818182,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,9,0.6,0.6666666666666666,44,29,15,0.6279985445290026,0.6590909090909091,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,10,0.6666666666666666,0.7333333333333333,51,41,10,0.6980199158182633,0.803921568627451,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,11,0.7333333333333333,0.8,66,49,17,0.770254087255915,0.7424242424242424,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,12,0.8,0.8666666666666667,108,88,20,0.8382830072067299,0.8148148148148148,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,13,0.8666666666666667,0.9333333333333333,535,517,18,0.9147670767545336,0.9663551401869159,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,1,14,0.9333333333333333,1.0,3083,3068,15,0.9605513533721547,0.9951346091469349,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,4,0.26666666666666666,0.3333333333333333,3,1,2,0.3275288640461867,0.3333333333333333,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,5,0.3333333333333333,0.4,5,3,2,0.3819107188474166,0.6,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,6,0.4,0.4666666666666667,7,2,5,0.4291563102666184,0.2857142857142857,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,7,0.4666666666666667,0.5333333333333333,21,9,12,0.4957361385233091,0.42857142857142855,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,8,0.5333333333333333,0.6,31,20,11,0.5675379683358186,0.6451612903225806,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,9,0.6,0.6666666666666666,42,24,18,0.6301650692933571,0.5714285714285714,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,10,0.6666666666666666,0.7333333333333333,35,19,16,0.7061665414797901,0.5428571428571428,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,11,0.7333333333333333,0.8,46,37,9,0.7656027300966464,0.8043478260869565,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,12,0.8,0.8666666666666667,50,37,13,0.8346614062078344,0.74,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,13,0.8666666666666667,0.9333333333333333,113,90,23,0.9020650888631208,0.7964601769911505,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,LS005,42,0.7930370173007353,14,0.9333333333333333,1.0,3647,3610,37,0.9862340198933337,0.9898546750754045,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,3,0.2,0.26666666666666666,1,1,0,0.2624048064299848,1.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,4,0.26666666666666666,0.3333333333333333,13,5,8,0.31457228825343375,0.38461538461538464,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,5,0.3333333333333333,0.4,18,5,13,0.3697373746195333,0.2777777777777778,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,6,0.4,0.4666666666666667,49,25,24,0.4334061811309202,0.5102040816326531,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,7,0.4666666666666667,0.5333333333333333,93,45,48,0.4996183065596892,0.4838709677419355,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,8,0.5333333333333333,0.6,100,58,42,0.5704411586960806,0.58,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,9,0.6,0.6666666666666666,122,68,54,0.6373070398657925,0.5573770491803278,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,10,0.6666666666666666,0.7333333333333333,163,103,60,0.7010506567051673,0.6319018404907976,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,11,0.7333333333333333,0.8,160,127,33,0.7698013432567742,0.79375,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,12,0.8,0.8666666666666667,276,232,44,0.8373101238033138,0.8405797101449275,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,13,0.8666666666666667,0.9333333333333333,1358,1299,59,0.9123876013377804,0.9565537555228277,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,1,14,0.9333333333333333,1.0,7647,7601,46,0.9602137780538095,0.9939845691120701,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,4,0.26666666666666666,0.3333333333333333,3,1,2,0.3115083354916919,0.3333333333333333,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,5,0.3333333333333333,0.4,15,5,10,0.36974090012631483,0.3333333333333333,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,6,0.4,0.4666666666666667,21,8,13,0.4358092662571257,0.38095238095238093,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,7,0.4666666666666667,0.5333333333333333,63,33,30,0.502035282934254,0.5238095238095238,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,8,0.5333333333333333,0.6,72,34,38,0.5667160883830211,0.4722222222222222,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,9,0.6,0.6666666666666666,72,43,29,0.635301422761009,0.5972222222222222,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,10,0.6666666666666666,0.7333333333333333,108,57,51,0.6998655228387439,0.5277777777777778,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,11,0.7333333333333333,0.8,129,78,51,0.7655200407119042,0.6046511627906976,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,12,0.8,0.8666666666666667,171,126,45,0.8334344408364847,0.7368421052631579,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,13,0.8666666666666667,0.9333333333333333,288,235,53,0.9065582337005968,0.8159722222222222,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,LS005,42,0.7930370173007353,14,0.9333333333333333,1.0,9058,8949,109,0.9859535211276919,0.9879664385073967,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,3,0.2,0.26666666666666666,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,4,0.26666666666666666,0.3333333333333333,1,0,1,0.3171474734422929,0.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,5,0.3333333333333333,0.4,3,2,1,0.3657634978096882,0.6666666666666666,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,6,0.4,0.4666666666666667,11,5,6,0.42637313880745276,0.45454545454545453,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,7,0.4666666666666667,0.5333333333333333,25,7,18,0.5063343488794466,0.28,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,8,0.5333333333333333,0.6,25,12,13,0.5702492153648877,0.48,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,9,0.6,0.6666666666666666,41,26,15,0.6372738230352227,0.6341463414634146,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,10,0.6666666666666666,0.7333333333333333,34,21,13,0.705645351650531,0.6176470588235294,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,11,0.7333333333333333,0.8,39,27,12,0.7716856532657282,0.6923076923076923,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,12,0.8,0.8666666666666667,59,43,16,0.8345585183017106,0.7288135593220338,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,13,0.8666666666666667,0.9333333333333333,82,56,26,0.9057943404654446,0.6829268292682927,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1,14,0.9333333333333333,1.0,3680,3615,65,0.9977601740081596,0.9823369565217391,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,3,0.2,0.26666666666666666,1,0,1,0.2444088867417811,0.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,4,0.26666666666666666,0.3333333333333333,8,4,4,0.30878308165721025,0.5,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,5,0.3333333333333333,0.4,15,6,9,0.3685074421996403,0.4,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,6,0.4,0.4666666666666667,27,10,17,0.43500318958051104,0.37037037037037035,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,7,0.4666666666666667,0.5333333333333333,50,27,23,0.5027902033111404,0.54,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,8,0.5333333333333333,0.6,48,31,17,0.5685208143231031,0.6458333333333334,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,9,0.6,0.6666666666666666,67,44,23,0.6295903523792697,0.6567164179104478,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,10,0.6666666666666666,0.7333333333333333,59,44,15,0.7014406669459659,0.7457627118644068,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,11,0.7333333333333333,0.8,84,63,21,0.770410116343791,0.75,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,12,0.8,0.8666666666666667,105,92,13,0.8344702641571576,0.8761904761904762,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,13,0.8666666666666667,0.9333333333333333,189,164,25,0.9029685562579413,0.8677248677248677,04 正式实验/results/E44_final_model_gating/predictions.npz
+validation E44 FP32,E13,42,1.832329923678766,14,0.9333333333333333,1.0,3347,3329,18,0.9940135326063394,0.9946220495966537,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,2,0.13333333333333333,0.2,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,3,0.2,0.26666666666666666,1,0,1,0.2436625481022109,0.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,4,0.26666666666666666,0.3333333333333333,1,0,1,0.31439973005053506,0.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,5,0.3333333333333333,0.4,11,4,7,0.36335362713111596,0.36363636363636365,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,6,0.4,0.4666666666666667,21,13,8,0.43349373274459946,0.6190476190476191,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,7,0.4666666666666667,0.5333333333333333,56,19,37,0.5074813777259385,0.3392857142857143,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,8,0.5333333333333333,0.6,80,39,41,0.5698596114988941,0.4875,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,9,0.6,0.6666666666666666,95,47,48,0.6314541801647612,0.49473684210526314,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,10,0.6666666666666666,0.7333333333333333,106,63,43,0.701016101084991,0.5943396226415094,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,11,0.7333333333333333,0.8,134,73,61,0.764267588807334,0.5447761194029851,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,12,0.8,0.8666666666666667,139,97,42,0.8358068115444304,0.697841726618705,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,13,0.8666666666666667,0.9333333333333333,213,163,50,0.9049880988777018,0.7652582159624414,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1,14,0.9333333333333333,1.0,9143,8937,206,0.997655450998414,0.9774691020452806,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,0,0.0,0.06666666666666667,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,1,0.06666666666666667,0.13333333333333333,0,0,0,,,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,2,0.13333333333333333,0.2,1,0,1,0.18290932103613639,0.0,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,3,0.2,0.26666666666666666,4,1,3,0.25339074208533596,0.25,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,4,0.26666666666666666,0.3333333333333333,15,6,9,0.3045306555084356,0.4,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,5,0.3333333333333333,0.4,35,17,18,0.3703003389854041,0.4857142857142857,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,6,0.4,0.4666666666666667,60,27,33,0.4354984562541706,0.45,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,7,0.4666666666666667,0.5333333333333333,139,68,71,0.5058696291329235,0.4892086330935252,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,8,0.5333333333333333,0.6,159,88,71,0.5671186879586858,0.5534591194968553,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,9,0.6,0.6666666666666666,178,113,65,0.6312153356505016,0.6348314606741573,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,10,0.6666666666666666,0.7333333333333333,170,127,43,0.7003190133544503,0.7470588235294118,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,11,0.7333333333333333,0.8,200,149,51,0.7682272203158688,0.745,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,12,0.8,0.8666666666666667,274,219,55,0.8346792162597595,0.7992700729927007,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,13,0.8666666666666667,0.9333333333333333,484,433,51,0.9040358807013124,0.8946280991735537,04 正式实验/results/E44_final_model_gating/predictions.npz
+official E44 FP32,E13,42,1.832329923678766,14,0.9333333333333333,1.0,8281,8207,74,0.9938919308238515,0.9910638811737713,04 正式实验/results/E44_final_model_gating/predictions.npz

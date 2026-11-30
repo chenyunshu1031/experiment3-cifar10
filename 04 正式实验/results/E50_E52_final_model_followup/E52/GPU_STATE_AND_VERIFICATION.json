@@ -1,0 +1,298 @@
+{
+  "ended": "2026-11-30T12:08:56.989496+08:00",
+  "runs": [
+    {
+      "round": 1,
+      "batch_size": 1,
+      "started": "2026-11-30T12:06:24.045795+08:00",
+      "ended": "2026-11-30T12:06:33.595539+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "3",
+        "temperature.gpu": "38.79",
+        "clocks.sm": "1890",
+        "clocks.mem": "7001",
+        "memory.used": "279",
+        "memory.total": "8188",
+        "pstate": "P3",
+        "power.draw": "9.61"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "31",
+        "temperature.gpu": "39.10",
+        "clocks.sm": "1020",
+        "clocks.mem": "810",
+        "memory.used": "295",
+        "memory.total": "8188",
+        "pstate": "P5",
+        "power.draw": "5.47"
+      }
+    },
+    {
+      "round": 1,
+      "batch_size": 16,
+      "started": "2026-11-30T12:06:33.755353+08:00",
+      "ended": "2026-11-30T12:06:57.294400+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "31",
+        "temperature.gpu": "39.10",
+        "clocks.sm": "1020",
+        "clocks.mem": "810",
+        "memory.used": "295",
+        "memory.total": "8188",
+        "pstate": "P5",
+        "power.draw": "5.47"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "17",
+        "temperature.gpu": "40.02",
+        "clocks.sm": "765",
+        "clocks.mem": "810",
+        "memory.used": "345",
+        "memory.total": "8188",
+        "pstate": "P5",
+        "power.draw": "6.06"
+      }
+    },
+    {
+      "round": 1,
+      "batch_size": 64,
+      "started": "2026-11-30T12:06:57.452175+08:00",
+      "ended": "2026-11-30T12:07:11.460364+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "0",
+        "temperature.gpu": "39.85",
+        "clocks.sm": "735",
+        "clocks.mem": "810",
+        "memory.used": "345",
+        "memory.total": "8188",
+        "pstate": "P5",
+        "power.draw": "5.89"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "39",
+        "temperature.gpu": "42.00",
+        "clocks.sm": "1305",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "18.42"
+      }
+    },
+    {
+      "round": 2,
+      "batch_size": 16,
+      "started": "2026-11-30T12:07:11.613490+08:00",
+      "ended": "2026-11-30T12:07:31.803971+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "39",
+        "temperature.gpu": "42.00",
+        "clocks.sm": "1305",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "18.42"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "41",
+        "temperature.gpu": "41.71",
+        "clocks.sm": "1065",
+        "clocks.mem": "7001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P3",
+        "power.draw": "8.30"
+      }
+    },
+    {
+      "round": 2,
+      "batch_size": 64,
+      "started": "2026-11-30T12:07:31.993638+08:00",
+      "ended": "2026-11-30T12:07:43.756262+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "2",
+        "temperature.gpu": "41.37",
+        "clocks.sm": "1080",
+        "clocks.mem": "7001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P3",
+        "power.draw": "9.25"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "33",
+        "temperature.gpu": "43.72",
+        "clocks.sm": "1665",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "23.27"
+      }
+    },
+    {
+      "round": 2,
+      "batch_size": 1,
+      "started": "2026-11-30T12:07:43.933285+08:00",
+      "ended": "2026-11-30T12:08:04.767824+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "0",
+        "temperature.gpu": "43.14",
+        "clocks.sm": "1635",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "22.36"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "31",
+        "temperature.gpu": "41.54",
+        "clocks.sm": "225",
+        "clocks.mem": "405",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P8",
+        "power.draw": "2.54"
+      }
+    },
+    {
+      "round": 3,
+      "batch_size": 64,
+      "started": "2026-11-30T12:08:04.906276+08:00",
+      "ended": "2026-11-30T12:08:16.057529+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "31",
+        "temperature.gpu": "41.54",
+        "clocks.sm": "225",
+        "clocks.mem": "405",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P8",
+        "power.draw": "2.54"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "29",
+        "temperature.gpu": "45.59",
+        "clocks.sm": "2085",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "27.65"
+      }
+    },
+    {
+      "round": 3,
+      "batch_size": 1,
+      "started": "2026-11-30T12:08:16.198276+08:00",
+      "ended": "2026-11-30T12:08:36.098478+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "32",
+        "temperature.gpu": "44.61",
+        "clocks.sm": "2085",
+        "clocks.mem": "8001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P0",
+        "power.draw": "26.56"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "7",
+        "temperature.gpu": "41.94",
+        "clocks.sm": "255",
+        "clocks.mem": "405",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P8",
+        "power.draw": "2.41"
+      }
+    },
+    {
+      "round": 3,
+      "batch_size": 16,
+      "started": "2026-11-30T12:08:36.288758+08:00",
+      "ended": "2026-11-30T12:08:56.710200+08:00",
+      "before": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "7",
+        "temperature.gpu": "41.94",
+        "clocks.sm": "255",
+        "clocks.mem": "405",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P8",
+        "power.draw": "2.41"
+      },
+      "after": {
+        "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+        "driver_version": "621.40",
+        "utilization.gpu": "21",
+        "temperature.gpu": "42.23",
+        "clocks.sm": "810",
+        "clocks.mem": "6001",
+        "memory.used": "489",
+        "memory.total": "8188",
+        "pstate": "P4",
+        "power.draw": "8.13"
+      }
+    }
+  ],
+  "wall_rows": 2376,
+  "trace_rows": 2376,
+  "trigger_exact_match_between_passes": true,
+  "raw_csv_sha256": {
+    "round1_batch16_trace.csv": "8e8c640f31d20503cc3027e68d17f1b28aca758f45200fb3e4c4d373e947919c",
+    "round1_batch16_wall.csv": "418483ad23f8136c641f4ecc608e521adb53446134fd31a4cd8f210c4fdee1bf",
+    "round1_batch1_trace.csv": "7fd5f60e43ea406c9b33b2a317980a335a48711579f82781c5951534873bc093",
+    "round1_batch1_wall.csv": "39bee67969bad7a98dc75d4b0ec39ef28775306fc84c571a4a9d61767d61fd92",
+    "round1_batch64_trace.csv": "d6747761ed37701e938e94db5936002999a0f6158da5d8f4649eafbdb44d107c",
+    "round1_batch64_wall.csv": "d7787e83b04050f07cd126544bd1d57854892f0ae230eee4b9eec68625b32ab5",
+    "round2_batch16_trace.csv": "52e88b49084707b081304c2505bd3bcdae0284e5fd1a64130546040c089014b5",
+    "round2_batch16_wall.csv": "20f90496e2130c94d89f9f5c91dc64c24265ba7a41634db9e799daf7770d495c",
+    "round2_batch1_trace.csv": "3437a305c284611f93880e61ddd507b4afe8d4b2d83ba718e21eb81f267984b9",
+    "round2_batch1_wall.csv": "888edd3b0eccace0e3f73570d280c5b08ccb409eee496793c68dd5bdb7b13fc2",
+    "round2_batch64_trace.csv": "cd8b37519417f4e4332dc05447688f5638259082b2c729aacebdfc8d10d1e902",
+    "round2_batch64_wall.csv": "db4616deed297b3ea91de44e7555f7f543484db6340dc4884b6377de6a6d5f5c",
+    "round3_batch16_trace.csv": "62ce450ce50af50c4052e2ebf48072db854f098e0f49193b15c0c89441d0bdce",
+    "round3_batch16_wall.csv": "2245b67ba029bc844eda0a88e9b032bfc072db2a8101d6edffba1be92b0ae5ff",
+    "round3_batch1_trace.csv": "75cec9ffd8a4671a20c1e0d9d2eb0735ffb86ff2eb93d636bcfca61f10ccd530",
+    "round3_batch1_wall.csv": "27ff5249437c6a439af080612a88736815675bd3fb93aeddaa4ef3e7782c7157",
+    "round3_batch64_trace.csv": "fb28edb028653eacd7db8001e94822b1b4dd3e2f00c80ede6abfbdc98dde0e90",
+    "round3_batch64_wall.csv": "5c3f8f5fa9b41b27cbf41f329a7716e743b7f8147a102b5a6104c044b9a16c24"
+  }
+}

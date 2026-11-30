@@ -1,0 +1,234 @@
+{
+  "validation_only": true,
+  "checkpoint_epoch": 58,
+  "overall_accuracy": 0.8915,
+  "per_class": [
+    {
+      "name": "airplane",
+      "n": 400,
+      "n_correct": 372,
+      "accuracy": 0.93
+    },
+    {
+      "name": "automobile",
+      "n": 400,
+      "n_correct": 384,
+      "accuracy": 0.96
+    },
+    {
+      "name": "bird",
+      "n": 400,
+      "n_correct": 334,
+      "accuracy": 0.835
+    },
+    {
+      "name": "cat",
+      "n": 400,
+      "n_correct": 325,
+      "accuracy": 0.8125
+    },
+    {
+      "name": "deer",
+      "n": 400,
+      "n_correct": 346,
+      "accuracy": 0.865
+    },
+    {
+      "name": "dog",
+      "n": 400,
+      "n_correct": 336,
+      "accuracy": 0.84
+    },
+    {
+      "name": "frog",
+      "n": 400,
+      "n_correct": 361,
+      "accuracy": 0.9025
+    },
+    {
+      "name": "horse",
+      "n": 400,
+      "n_correct": 370,
+      "accuracy": 0.925
+    },
+    {
+      "name": "ship",
+      "n": 400,
+      "n_correct": 376,
+      "accuracy": 0.94
+    },
+    {
+      "name": "truck",
+      "n": 400,
+      "n_correct": 362,
+      "accuracy": 0.905
+    }
+  ],
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "confusion_rows_true_cols_predicted": [
+    [
+      372,
+      2,
+      7,
+      1,
+      0,
+      2,
+      1,
+      0,
+      9,
+      6
+    ],
+    [
+      5,
+      384,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      2,
+      7
+    ],
+    [
+      14,
+      0,
+      334,
+      16,
+      7,
+      14,
+      7,
+      6,
+      1,
+      1
+    ],
+    [
+      5,
+      1,
+      13,
+      325,
+      4,
+      35,
+      9,
+      5,
+      0,
+      3
+    ],
+    [
+      6,
+      0,
+      6,
+      14,
+      346,
+      13,
+      4,
+      11,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      12,
+      23,
+      9,
+      336,
+      2,
+      16,
+      1,
+      1
+    ],
+    [
+      4,
+      0,
+      13,
+      14,
+      1,
+      4,
+      361,
+      1,
+      2,
+      0
+    ],
+    [
+      5,
+      0,
+      4,
+      7,
+      3,
+      9,
+      0,
+      370,
+      1,
+      1
+    ],
+    [
+      11,
+      2,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      376,
+      7
+    ],
+    [
+      11,
+      14,
+      0,
+      2,
+      0,
+      0,
+      4,
+      4,
+      3,
+      362
+    ]
+  ],
+  "top_misclassification_directions": [
+    {
+      "count": 35,
+      "true": "cat",
+      "predicted": "dog"
+    },
+    {
+      "count": 23,
+      "true": "dog",
+      "predicted": "cat"
+    },
+    {
+      "count": 16,
+      "true": "dog",
+      "predicted": "horse"
+    },
+    {
+      "count": 16,
+      "true": "bird",
+      "predicted": "cat"
+    },
+    {
+      "count": 14,
+      "true": "truck",
+      "predicted": "automobile"
+    }
+  ],
+  "phase_checks": [
+    "split and checkpoint fingerprint matched",
+    "all epochs cover 45000/4000 samples",
+    "best epoch reproduced from metrics",
+    "confusion trace matches reloaded checkpoint"
+  ]
+}

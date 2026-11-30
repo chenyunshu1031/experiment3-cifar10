@@ -1,0 +1,109 @@
+{
+  "timing_basis": "benchmark_cuda_full_epoch.json",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "runs": [
+    {
+      "experiments": "E01",
+      "study": "自建CNN基线",
+      "timing_profile": "cnn32",
+      "runs": 3,
+      "epochs_per_run": 60,
+      "estimated_hours": 0.312
+    },
+    {
+      "experiments": "E02",
+      "study": "同训练协议的残差架构对照",
+      "timing_profile": "resnet32",
+      "runs": 1,
+      "epochs_per_run": 60,
+      "estimated_hours": 0.65
+    },
+    {
+      "experiments": "E03",
+      "study": "BN、Dropout和权重衰减筛选",
+      "timing_profile": "cnn32",
+      "runs": 7,
+      "epochs_per_run": 20,
+      "estimated_hours": 0.243
+    },
+    {
+      "experiments": "E04",
+      "study": "残差骨干学习率筛选",
+      "timing_profile": "resnet32",
+      "runs": 4,
+      "epochs_per_run": 20,
+      "estimated_hours": 0.866
+    },
+    {
+      "experiments": "E05/E06",
+      "study": "固定学习率与余弦调度及早停",
+      "timing_profile": "resnet32",
+      "runs": 3,
+      "epochs_per_run": 60,
+      "estimated_hours": 1.949
+    },
+    {
+      "experiments": "E07/E08",
+      "study": "增强和标签平滑搜索",
+      "timing_profile": "resnet32",
+      "runs": 8,
+      "epochs_per_run": 25,
+      "estimated_hours": 2.166
+    },
+    {
+      "experiments": "E09/E10",
+      "study": "基础增强固定的无SE条件",
+      "timing_profile": "resnet32",
+      "runs": 6,
+      "epochs_per_run": 60,
+      "estimated_hours": 3.898
+    },
+    {
+      "experiments": "E09/E10",
+      "study": "SE条件与配对复验",
+      "timing_profile": "se32",
+      "runs": 6,
+      "epochs_per_run": 60,
+      "estimated_hours": 4.164
+    },
+    {
+      "experiments": "E11/E15",
+      "study": "最终组合及移除关键项",
+      "timing_profile": "se32",
+      "runs": 5,
+      "epochs_per_run": 60,
+      "estimated_hours": 3.47
+    },
+    {
+      "experiments": "E12",
+      "study": "冻结骨干，训练分类头",
+      "timing_profile": "transfer96",
+      "runs": 1,
+      "epochs_per_run": 8,
+      "estimated_hours": 0.068
+    },
+    {
+      "experiments": "E13/E14",
+      "study": "同结构同输入预训练与随机初始化",
+      "timing_profile": "transfer96",
+      "runs": 4,
+      "epochs_per_run": 35,
+      "estimated_hours": 1.183
+    },
+    {
+      "experiments": "E18",
+      "study": "低分辨率stem对照",
+      "timing_profile": "resnet32",
+      "runs": 2,
+      "epochs_per_run": 60,
+      "estimated_hours": 1.299
+    }
+  ],
+  "total_runs_before_reuse": 50,
+  "accounted_training_hours": 20.27,
+  "training_reserve_fraction": 0.35,
+  "analysis_and_test_reserve_hours": 3,
+  "budget_hours_including_reserves": 30.36,
+  "scope": "Measured full training and validation passes. Analysis reserve covers machine time for E16/E17/E19–E24. E18 uses the CIFAR stem time as a planning estimate. E12 uses full-backbone timing as a conservative proxy.",
+  "recalculation": "Update after the initial formal runs if sustained training or checkpoint timing differs. Treat shortlist results as screening evidence and compare final configurations under shared budgets. Reuse only identical runs."
+}

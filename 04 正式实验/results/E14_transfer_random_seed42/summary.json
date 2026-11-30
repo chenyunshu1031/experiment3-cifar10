@@ -1,0 +1,88 @@
+{
+  "scope": "formal training and val_select evaluation",
+  "config": {
+    "seed": 42,
+    "model": "transfer96",
+    "epochs": 43,
+    "batch_size": 64,
+    "lr": 0.02,
+    "warmup_epochs": 5,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "augment": "basic",
+    "loss": "cross_entropy",
+    "scheduler": "transfer_cosine",
+    "precision": "fp16_amp",
+    "torch": "2.7.1+cu118",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+    "normalization": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "input_size": 96,
+    "freeze_epochs": 8,
+    "backbone_lr": 0.001,
+    "pretrained": false,
+    "weight_sha256": null
+  },
+  "epochs_completed": 43,
+  "best_epoch": 43,
+  "best_val": {
+    "loss": 0.4982128822803497,
+    "accuracy": 0.83775,
+    "n": 4000,
+    "n_correct": 3351
+  },
+  "last_epoch": {
+    "epoch": 43,
+    "learning_rate": 0.002,
+    "train_loss": 0.3751507082515293,
+    "train_accuracy": 0.8683555555555555,
+    "val_loss": 0.4982128822803497,
+    "val_accuracy": 0.83775,
+    "train_n": 45000,
+    "val_n": 4000,
+    "seconds": 30.7817199000001,
+    "backbone_learning_rate": 0.0001,
+    "backbone_frozen": 0
+  },
+  "elapsed_train_val_seconds": 1109.6204131,
+  "peak_allocated_mib": 435.26611328125,
+  "parameter_count": 11181642,
+  "best_sha256": "b0fae9b793da6f102c33b5f34fb54e3f3c6bde2a6fd0fbf10da3eb2a42eccc7a",
+  "reload_verified": true,
+  "transfer_checkpoints": {
+    "frozen_head": {
+      "file": "frozen_head_best.pt",
+      "sha256": "a58d1ae820cdc72a33c6c4bc0764601da2f28f2657dfea6da9704be6e039c774",
+      "epoch": 7,
+      "val": {
+        "loss": 2.0766495513916015,
+        "accuracy": 0.268,
+        "n": 4000,
+        "n_correct": 1072
+      }
+    },
+    "unfrozen": {
+      "file": "unfrozen_best.pt",
+      "sha256": "b0fae9b793da6f102c33b5f34fb54e3f3c6bde2a6fd0fbf10da3eb2a42eccc7a",
+      "epoch": 43,
+      "val": {
+        "loss": 0.4982128822803497,
+        "accuracy": 0.83775,
+        "n": 4000,
+        "n_correct": 3351
+      }
+    }
+  }
+}

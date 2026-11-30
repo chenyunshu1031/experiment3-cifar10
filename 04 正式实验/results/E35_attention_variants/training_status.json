@@ -1,0 +1,26 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T02:05:41+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E35_eca_seed42": {
+      "run": "E35_eca_seed42",
+      "best_epoch": 56,
+      "val_accuracy": 0.9475,
+      "val_loss": 0.22971402716636657,
+      "epochs": 60,
+      "seconds": 2465.4822641
+    },
+    "E35_cbam_seed42": {
+      "run": "E35_cbam_seed42",
+      "best_epoch": 56,
+      "val_accuracy": 0.9435,
+      "val_loss": 0.22134438049793242,
+      "epochs": 60,
+      "seconds": 2757.5900026999975
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

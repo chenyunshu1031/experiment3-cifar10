@@ -1,0 +1,22 @@
+{
+  "experiment": "E01",
+  "first_seed": 42,
+  "primary_training_complete": true,
+  "validation_only": true,
+  "best_epoch": 58,
+  "val_accuracy": 0.8915,
+  "continued_from_epoch": 2,
+  "resume_check": "first three epoch metrics match fresh uninterrupted run",
+  "reload_accuracy_and_loss_verified": true,
+  "training_seeds_for_later_replication": [
+    2026,
+    3407
+  ],
+  "outputs": {
+    "summary": "summary.json",
+    "metrics": "metrics.csv",
+    "curves": "training_curves.png",
+    "audit": "validation_audit.json",
+    "confusion": "val_confusion.png"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "run": "E25_four_stages_seed42",
+  "seed": 42,
+  "widths": [
+    32,
+    64,
+    128,
+    128
+  ],
+  "selection": "Four stages selected on val_select for accuracy versus compute.",
+  "validation_accuracy": 0.9115,
+  "checkpoint_sha256": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+  "validation_comparison_sha256": "8f378358a96cc5853a9cd524d95e29b8d188b0bffe9fc807c508f7edad041031",
+  "original_protocol_sha256": "41fa67c11956645a7dadd11208f0578f2b489b3731d5fe0c3d3fc82f08d531d7",
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "n": 10000,
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "precision": "GPU float32",
+  "frozen_at": "2026-11-28T13:23:07.038563+08:00"
+}

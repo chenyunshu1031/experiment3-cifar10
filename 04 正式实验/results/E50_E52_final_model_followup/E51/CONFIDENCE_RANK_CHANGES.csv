@@ -1,0 +1,5 @@
+﻿split,model,ranking_correlation,changed_rank,retained_90_replaced
+val_select,CE,0.9976595294162206,3970,11
+val_select,LS,0.9986477759779859,3943,8
+official_reused,CE,0.997717594025176,9968,42
+official_reused,LS,0.9985444618334446,9935,18

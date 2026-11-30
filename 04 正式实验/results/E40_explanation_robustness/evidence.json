@@ -1,0 +1,384 @@
+{
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "sample_count": 100,
+  "seed": 20261130,
+  "case_targets": "True class and highest competing class",
+  "score_cam": "Algorithm 1: nonconstant channels, normalized-space zero baseline, softmax across channel target logits",
+  "integrated_gradients": {
+    "midpoint_steps": 256,
+    "baselines": [
+      "RGB 0.5",
+      "Gaussian blur sigma 2"
+    ],
+    "aggregation": "Signed sum over RGB channels"
+  },
+  "top_overlap_tile_count": 4,
+  "tile_side": 8,
+  "covered_area_fractions": [
+    0.0,
+    0.0625,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "fill": 0.5,
+  "random_orders_per_image": 8,
+  "deletion_target": "Drop in true logit minus highest competing logit under each condition",
+  "models": {
+    "cnn4": {
+      "run": "E25_four_stages_seed42",
+      "checkpoint_sha256": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+      "cases": [
+        {
+          "index": 7590,
+          "prediction": "frog",
+          "targets": [
+            "dog",
+            "frog"
+          ],
+          "scores": [
+            7.109109878540039,
+            9.18923568725586
+          ],
+          "grad_score_top4_shared": [
+            3,
+            3
+          ],
+          "ig_baselines_positive_top4_shared": [
+            1,
+            1
+          ],
+          "ig_gray_completeness_residual": [
+            -0.021509647369384766,
+            0.02019023895263672
+          ],
+          "ig_gray_endpoint_delta": [
+            6.7954936027526855,
+            8.069819450378418
+          ],
+          "ig_blur_completeness_residual": [
+            0.0059661865234375,
+            0.02337646484375
+          ],
+          "ig_blur_endpoint_delta": [
+            4.9210381507873535,
+            7.556090354919434
+          ]
+        },
+        {
+          "index": 39645,
+          "prediction": "horse",
+          "targets": [
+            "dog",
+            "horse"
+          ],
+          "scores": [
+            7.364500522613525,
+            8.066332817077637
+          ],
+          "grad_score_top4_shared": [
+            4,
+            2
+          ],
+          "ig_baselines_positive_top4_shared": [
+            3,
+            2
+          ],
+          "ig_gray_completeness_residual": [
+            0.06408166885375977,
+            0.016347885131835938
+          ],
+          "ig_gray_endpoint_delta": [
+            7.050884246826172,
+            11.254194259643555
+          ],
+          "ig_blur_completeness_residual": [
+            0.024143695831298828,
+            0.030214309692382812
+          ],
+          "ig_blur_endpoint_delta": [
+            5.238932132720947,
+            9.99878215789795
+          ]
+        }
+      ],
+      "deletion": {
+        "mean_hot_drop": [
+          0.0,
+          5.416059494018555,
+          9.007454872131348,
+          11.753941535949707,
+          12.155451774597168,
+          12.708252906799316,
+          13.559357643127441,
+          13.701460838317871
+        ],
+        "mean_random_drop": [
+          0.0,
+          2.3906919956207275,
+          4.519117832183838,
+          7.755893707275391,
+          9.994258880615234,
+          11.62320327758789,
+          13.346264839172363,
+          13.701441764831543
+        ],
+        "mean_extra_drop_by_area": [
+          0.0,
+          3.0253686904907227,
+          4.488335609436035,
+          3.9980480670928955,
+          2.1611926555633545,
+          1.0850520133972168,
+          0.21309879422187805,
+          -5.960464477539063e-08
+        ],
+        "mean_area_normalized_extra_drop_through_half": 2.895175701677799,
+        "paired_bootstrap_95": [
+          2.3637089747423308,
+          3.4350621213270354
+        ],
+        "positive_auc_count": 85,
+        "flat_heatmaps": 0
+      }
+    },
+    "resnet18": {
+      "run": "E02_resnet32_seed42",
+      "checkpoint_sha256": "abb35d9dfe3b358839a9725bac80816459b615e69c5d1a1e2bce5a1a6f5060e9",
+      "cases": [
+        {
+          "index": 7590,
+          "prediction": "dog",
+          "targets": [
+            "dog",
+            "frog"
+          ],
+          "scores": [
+            6.222117900848389,
+            2.544480323791504
+          ],
+          "grad_score_top4_shared": [
+            1,
+            1
+          ],
+          "ig_baselines_positive_top4_shared": [
+            2,
+            0
+          ],
+          "ig_gray_completeness_residual": [
+            -0.029839515686035156,
+            0.005139827728271484
+          ],
+          "ig_gray_endpoint_delta": [
+            6.107732772827148,
+            1.1081459522247314
+          ],
+          "ig_blur_completeness_residual": [
+            0.0017862319946289062,
+            -0.0027103424072265625
+          ],
+          "ig_blur_endpoint_delta": [
+            8.023737907409668,
+            0.5924171209335327
+          ]
+        },
+        {
+          "index": 39645,
+          "prediction": "horse",
+          "targets": [
+            "dog",
+            "horse"
+          ],
+          "scores": [
+            5.874137878417969,
+            7.422025680541992
+          ],
+          "grad_score_top4_shared": [
+            2,
+            3
+          ],
+          "ig_baselines_positive_top4_shared": [
+            4,
+            2
+          ],
+          "ig_gray_completeness_residual": [
+            -0.05363893508911133,
+            -0.006833076477050781
+          ],
+          "ig_gray_endpoint_delta": [
+            5.7597527503967285,
+            9.975870132446289
+          ],
+          "ig_blur_completeness_residual": [
+            0.010440826416015625,
+            -0.047781944274902344
+          ],
+          "ig_blur_endpoint_delta": [
+            8.099231719970703,
+            9.293391227722168
+          ]
+        }
+      ],
+      "deletion": {
+        "mean_hot_drop": [
+          0.0,
+          2.7763149738311768,
+          5.136826992034912,
+          8.382755279541016,
+          10.047903060913086,
+          10.534537315368652,
+          11.037261962890625,
+          11.357029914855957
+        ],
+        "mean_random_drop": [
+          0.0,
+          1.177191972732544,
+          2.4261958599090576,
+          4.717701435089111,
+          6.854262828826904,
+          8.462485313415527,
+          10.55320930480957,
+          11.35704231262207
+        ],
+        "mean_extra_drop_by_area": [
+          0.0,
+          1.5991227626800537,
+          2.7106289863586426,
+          3.665053606033325,
+          3.1936376094818115,
+          2.0720572471618652,
+          0.48405399918556213,
+          3.9339064983323624e-07
+        ],
+        "mean_area_normalized_extra_drop_through_half": 2.6818133233487607,
+        "paired_bootstrap_95": [
+          2.0942073949547484,
+          3.246565970596857
+        ],
+        "positive_auc_count": 84,
+        "flat_heatmaps": 0
+      }
+    },
+    "efficientnet_b0": {
+      "run": "E31_efficientnet_b0_seed42",
+      "checkpoint_sha256": "5d56d3d4fa9308201210484566bcc8aea4f02277410df1eb2ef58a7fc05f5059",
+      "cases": [
+        {
+          "index": 7590,
+          "prediction": "dog",
+          "targets": [
+            "dog",
+            "cat"
+          ],
+          "scores": [
+            10.78485107421875,
+            3.1873886585235596
+          ],
+          "grad_score_top4_shared": [
+            3,
+            2
+          ],
+          "ig_baselines_positive_top4_shared": [
+            2,
+            1
+          ],
+          "ig_gray_completeness_residual": [
+            -0.013609886169433594,
+            0.0021855831146240234
+          ],
+          "ig_gray_endpoint_delta": [
+            11.300185203552246,
+            1.26932954788208
+          ],
+          "ig_blur_completeness_residual": [
+            0.00012373924255371094,
+            0.00017017126083374023
+          ],
+          "ig_blur_endpoint_delta": [
+            3.5592727661132812,
+            -0.28185606002807617
+          ]
+        },
+        {
+          "index": 39645,
+          "prediction": "horse",
+          "targets": [
+            "dog",
+            "horse"
+          ],
+          "scores": [
+            6.154447555541992,
+            8.85423469543457
+          ],
+          "grad_score_top4_shared": [
+            1,
+            2
+          ],
+          "ig_baselines_positive_top4_shared": [
+            2,
+            1
+          ],
+          "ig_gray_completeness_residual": [
+            -0.010288238525390625,
+            0.0005235671997070312
+          ],
+          "ig_gray_endpoint_delta": [
+            6.669781684875488,
+            9.518921852111816
+          ],
+          "ig_blur_completeness_residual": [
+            0.001811981201171875,
+            0.0009622573852539062
+          ],
+          "ig_blur_endpoint_delta": [
+            4.891542434692383,
+            10.640331268310547
+          ]
+        }
+      ],
+      "deletion": {
+        "mean_hot_drop": [
+          5.7220457705398076e-08,
+          2.6100223064422607,
+          4.595987319946289,
+          7.849807262420654,
+          10.964468002319336,
+          13.226409912109375,
+          14.783491134643555,
+          15.243961334228516
+        ],
+        "mean_random_drop": [
+          5.7220457705398076e-08,
+          1.6126108169555664,
+          3.2116873264312744,
+          6.072909355163574,
+          8.291641235351562,
+          10.297072410583496,
+          13.55295181274414,
+          15.243978500366211
+        ],
+        "mean_extra_drop_by_area": [
+          0.0,
+          0.9974115490913391,
+          1.3842968940734863,
+          1.776901125907898,
+          2.67282772064209,
+          2.929337978363037,
+          1.2305359840393066,
+          -1.2874603783075145e-07
+        ],
+        "mean_area_normalized_extra_drop_through_half": 1.8628318221867084,
+        "paired_bootstrap_95": [
+          1.3140312892487271,
+          2.4050889983773227
+        ],
+        "positive_auc_count": 74,
+        "flat_heatmaps": 0
+      }
+    }
+  },
+  "arrays_sha256": "36dbe1feff93e5d46d184c7c9e4749cdf2c56f9f9c9ed3c29a31a94b3e288bab"
+}

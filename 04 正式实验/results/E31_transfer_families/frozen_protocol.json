@@ -1,0 +1,24 @@
+{
+  "run": "E31_efficientnet_b0_seed42",
+  "checkpoint_sha256": "5d56d3d4fa9308201210484566bcc8aea4f02277410df1eb2ef58a7fc05f5059",
+  "validation_accuracy": 0.9605,
+  "best_epoch": 12,
+  "comparison_sha256": "40818a019e043cf8a468fdee6d592f9aa8928efd5d9ab1284b91d8b4fa9cf072",
+  "original_protocol_sha256": "41fa67c11956645a7dadd11208f0578f2b489b3731d5fe0c3d3fc82f08d531d7",
+  "n": 10000,
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "precision": "GPU float32, one unaugmented view",
+  "frozen_at": "2026-11-28T20:20:37.747141+08:00"
+}

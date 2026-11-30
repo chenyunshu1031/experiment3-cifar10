@@ -1,0 +1,12 @@
+﻿category,support,correct,accuracy
+airplane,1000,965,0.965
+automobile,1000,973,0.973
+bird,1000,946,0.946
+cat,1000,904,0.904
+deer,1000,967,0.967
+dog,1000,904,0.904
+frog,1000,972,0.972
+horse,1000,971,0.971
+ship,1000,985,0.985
+truck,1000,965,0.965
+overall,10000,9552,0.9552

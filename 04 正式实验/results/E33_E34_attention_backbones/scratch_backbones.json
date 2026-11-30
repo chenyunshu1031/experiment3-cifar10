@@ -1,0 +1,51 @@
+{
+  "scope": "Seed 42, 32x32, random initialization, identical 60-epoch validation protocol. EfficientNet first stride 1.",
+  "runs": {
+    "resnet18": {
+      "run": "E02_resnet32_seed42",
+      "best_epoch": 57,
+      "val_accuracy": 0.9465,
+      "val_loss": 0.20716829204559326,
+      "epochs": 60,
+      "seconds": 2452.4250227999996,
+      "parameters": 11173962,
+      "checkpoint_sha256": "abb35d9dfe3b358839a9725bac80816459b615e69c5d1a1e2bce5a1a6f5060e9",
+      "validation_correct": 3786,
+      "peak_memory_mib": 579.1318359375
+    },
+    "efficientnet_native_se": {
+      "run": "E34_efficient32_seed42",
+      "best_epoch": 57,
+      "val_accuracy": 0.899,
+      "val_loss": 0.32698746693134306,
+      "epochs": 60,
+      "seconds": 2136.032404900001,
+      "parameters": 4020358,
+      "checkpoint_sha256": "b471dedf777c1fd2de2ee01a53a8906b5cbdeb62a3c5cb3f78e51652d69761dd",
+      "validation_correct": 3596,
+      "peak_memory_mib": 752.22021484375
+    },
+    "efficientnet_no_se": {
+      "run": "E34_efficient32_no_se_seed42",
+      "best_epoch": 60,
+      "val_accuracy": 0.90625,
+      "val_loss": 0.2923564246892929,
+      "epochs": 60,
+      "seconds": 1829.0821059000002,
+      "parameters": 3383818,
+      "checkpoint_sha256": "c33c87f9ab86be24b87d656295c360ffd5065161f04bb791f203e85131493c6b",
+      "validation_correct": 3625,
+      "peak_memory_mib": 698.82080078125
+    }
+  },
+  "vs_resnet18": {
+    "corrected": 78,
+    "new_errors": 268,
+    "difference_pp": -4.75
+  },
+  "native_se_effect": {
+    "corrected": 148,
+    "new_errors": 177,
+    "difference_pp": -0.725
+  }
+}

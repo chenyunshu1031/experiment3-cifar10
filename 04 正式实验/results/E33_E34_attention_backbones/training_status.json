@@ -1,0 +1,50 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T00:37:24+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E09_SE8_seed42": {
+      "run": "E09_SE8_seed42",
+      "best_epoch": 60,
+      "val_accuracy": 0.94325,
+      "val_loss": 0.21072809734940529,
+      "epochs": 60,
+      "seconds": 2494.0387883000008
+    },
+    "E34_efficient32_seed42": {
+      "run": "E34_efficient32_seed42",
+      "best_epoch": 57,
+      "val_accuracy": 0.899,
+      "val_loss": 0.32698746693134306,
+      "epochs": 60,
+      "seconds": 2136.032404900001
+    },
+    "E34_efficient32_no_se_seed42": {
+      "run": "E34_efficient32_no_se_seed42",
+      "best_epoch": 60,
+      "val_accuracy": 0.90625,
+      "val_loss": 0.2923564246892929,
+      "epochs": 60,
+      "seconds": 1829.0821059000002
+    },
+    "E33_SE8_seed2026": {
+      "run": "E33_SE8_seed2026",
+      "best_epoch": 60,
+      "val_accuracy": 0.94825,
+      "val_loss": 0.20952254223823547,
+      "epochs": 60,
+      "seconds": 2530.6048036999996
+    },
+    "E33_SE8_seed3407": {
+      "run": "E33_SE8_seed3407",
+      "best_epoch": 58,
+      "val_accuracy": 0.948,
+      "val_loss": 0.2232297992706299,
+      "epochs": 60,
+      "seconds": 2552.2520913999997
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

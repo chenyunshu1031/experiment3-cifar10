@@ -1,0 +1,175 @@
+{
+  "scope": "frozen selection validation split; no official test inference",
+  "candidate_widths": {
+    "two_stages": [
+      32,
+      128
+    ],
+    "baseline": [
+      32,
+      64,
+      128
+    ],
+    "four_stages": [
+      32,
+      64,
+      128,
+      128
+    ],
+    "narrow": [
+      24,
+      48,
+      96
+    ],
+    "wide": [
+      48,
+      96,
+      192
+    ]
+  },
+  "common_config": {
+    "seed": 42,
+    "model": "cnn32",
+    "epochs": 60,
+    "batch_size": 128,
+    "lr": 0.05,
+    "warmup_epochs": 5,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "augment": "basic",
+    "loss": "cross_entropy",
+    "scheduler": "warmup_cosine",
+    "precision": "fp16_amp",
+    "torch": "2.7.1+cu118",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+    "normalization": {
+      "mean": [
+        0.491694735754,
+        0.482434832091,
+        0.446646886319
+      ],
+      "std": [
+        0.247026791569,
+        0.243428572848,
+        0.261467662494
+      ]
+    }
+  },
+  "mac_scope": "single 32×32 image; convolution and linear multiply-accumulates only",
+  "rows": {
+    "two_stages": {
+      "run": "E25_two_stages_seed42",
+      "best_epoch": 54,
+      "val_accuracy": 0.85725,
+      "val_loss": 0.4463313355445862,
+      "epochs": 60,
+      "seconds": 422.96872989999986,
+      "widths": [
+        32,
+        128
+      ],
+      "parameters": 196330,
+      "peak_allocated_mib": 262.72998046875,
+      "best_sha256": "2d231aad0febe5b4f81e51bb76650d53061985f6f144680f1d952edad2d5d4f7",
+      "conv_linear_macs": 57509120,
+      "pre_head_grid_edge": 8,
+      "against_baseline": {
+        "new_correct": 181,
+        "new_wrong": 318
+      }
+    },
+    "baseline": {
+      "run": "E01_cnn32_seed42",
+      "best_epoch": 58,
+      "val_accuracy": 0.8915,
+      "val_loss": 0.36447296500205995,
+      "epochs": 60,
+      "seconds": 377.72392960000013,
+      "widths": [
+        32,
+        64,
+        128
+      ],
+      "parameters": 288746,
+      "peak_allocated_mib": 248.46240234375,
+      "best_sha256": "706db51bd601a68d926c4c9c0df88dc7e5d5c47554c19b8e75e425a8732eb82f",
+      "conv_linear_macs": 38634752,
+      "pre_head_grid_edge": 4,
+      "against_baseline": {
+        "new_correct": 0,
+        "new_wrong": 0
+      }
+    },
+    "four_stages": {
+      "run": "E25_four_stages_seed42",
+      "best_epoch": 56,
+      "val_accuracy": 0.9115,
+      "val_loss": 0.3265267332792282,
+      "epochs": 60,
+      "seconds": 393.48746809999994,
+      "widths": [
+        32,
+        64,
+        128,
+        128
+      ],
+      "parameters": 584170,
+      "peak_allocated_mib": 251.59619140625,
+      "best_sha256": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+      "conv_linear_macs": 43353344,
+      "pre_head_grid_edge": 2,
+      "against_baseline": {
+        "new_correct": 240,
+        "new_wrong": 160
+      }
+    },
+    "narrow": {
+      "run": "E25_narrow_seed42",
+      "best_epoch": 58,
+      "val_accuracy": 0.8935,
+      "val_loss": 0.3509337387084961,
+      "epochs": 60,
+      "seconds": 285.08699509999997,
+      "widths": [
+        24,
+        48,
+        96
+      ],
+      "parameters": 162994,
+      "peak_allocated_mib": 229.84716796875,
+      "best_sha256": "dd2396e382ba9b9b84ad87fdd573db53a5b341833131826bca2f23c65a14391b",
+      "conv_linear_macs": 21898176,
+      "pre_head_grid_edge": 4,
+      "against_baseline": {
+        "new_correct": 206,
+        "new_wrong": 198
+      }
+    },
+    "wide": {
+      "run": "E25_wide_seed42",
+      "best_epoch": 58,
+      "val_accuracy": 0.91325,
+      "val_loss": 0.30029307985305786,
+      "epochs": 60,
+      "seconds": 639.8727397999996,
+      "widths": [
+        48,
+        96,
+        192
+      ],
+      "parameters": 647386,
+      "peak_allocated_mib": 287.74658203125,
+      "best_sha256": "311d998741b3b05c3edac632fac1c339d18a6c614ee9b946ebcbe05711e7f54f",
+      "conv_linear_macs": 86263680,
+      "pre_head_grid_edge": 4,
+      "against_baseline": {
+        "new_correct": 215,
+        "new_wrong": 128
+      }
+    }
+  },
+  "selected": "wide",
+  "min_macs_at_baseline_accuracy": "narrow"
+}

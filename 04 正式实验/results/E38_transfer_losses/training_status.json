@@ -1,0 +1,26 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T04:09:56+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E38_smoothing005_seed42": {
+      "run": "E38_smoothing005_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.96375,
+      "val_loss": 0.1551938591003418,
+      "epochs": 12,
+      "seconds": 679.9742292000001
+    },
+    "E38_focal2_seed42": {
+      "run": "E38_focal2_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.956,
+      "val_loss": 0.12950658279657365,
+      "epochs": 12,
+      "seconds": 676.6036344
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

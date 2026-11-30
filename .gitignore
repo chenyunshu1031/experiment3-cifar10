@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv*/
+.env
+.env.*
+.idea/
+.vscode/
+*.log
+*.lock
+*.tmp
+*.download
+*.zip
+*.tar.gz
+*.pt
+*.pth
+*.pem
+*.key
+~$*
+/reproduction_runs/
+/03 初期对比/weights/
+
+# Only allow the archived best checkpoints used by the quick verification.
+!/04 正式实验/results/E01_cnn32_seed42/best.pt
+!/04 正式实验/results/E25_four_stages_seed42/best.pt
+!/04 正式实验/results/E28_erase_seed42/best.pt
+!/04 正式实验/results/E02_resnet32_seed42/best.pt
+!/04 正式实验/results/E13_transfer_pretrained_seed42/best.pt
+!/04 正式实验/results/E31_efficientnet_b0_seed42/best.pt
+!/04 正式实验/results/E38_smoothing005_seed42/best.pt

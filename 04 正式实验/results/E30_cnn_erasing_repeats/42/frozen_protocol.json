@@ -1,0 +1,36 @@
+{
+  "seed": 42,
+  "n": 10000,
+  "archive_sha256": "6d958be074577803d12ecdefd02955f39262c83c16fe9348329d7fe0b5c001ce",
+  "original_protocol_sha256": "41fa67c11956645a7dadd11208f0578f2b489b3731d5fe0c3d3fc82f08d531d7",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "precision": "GPU float32",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "selection": "Per-run best clean validation checkpoint; same SGD schedule and weight decay",
+  "weights": {
+    "basic": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+    "erase": "302f44684a3bfb9d727ea8b261cb134f5df3ce8fb11b311db460722692ee0576"
+  },
+  "runs": {
+    "basic": {
+      "name": "E25_four_stages_seed42",
+      "epoch": 56
+    },
+    "erase": {
+      "name": "E28_erase_seed42",
+      "epoch": 55
+    }
+  },
+  "frozen_at": "2026-11-28T17:44:10+08:00"
+}

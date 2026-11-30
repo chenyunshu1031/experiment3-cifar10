@@ -1,0 +1,458 @@
+{
+  "split": "val_select",
+  "seed": 42,
+  "runs": [
+    "E01_cnn32_seed42",
+    "E13_transfer_pretrained_seed42"
+  ],
+  "samples": 4000,
+  "baseline_accuracy": 0.8915,
+  "candidate_accuracy": 0.954,
+  "paired_correctness": {
+    "both_correct": 3491,
+    "corrected": 325,
+    "new_error": 75,
+    "both_wrong": 109
+  },
+  "focus_pair": [
+    "cat",
+    "dog"
+  ],
+  "focus_pair_errors": [
+    {
+      "first_to_second": 35,
+      "second_to_first": 23
+    },
+    {
+      "first_to_second": 21,
+      "second_to_first": 26
+    }
+  ],
+  "class_accuracy": {
+    "airplane": [
+      0.93,
+      0.975
+    ],
+    "automobile": [
+      0.96,
+      0.985
+    ],
+    "bird": [
+      0.835,
+      0.945
+    ],
+    "cat": [
+      0.8125,
+      0.91
+    ],
+    "deer": [
+      0.865,
+      0.955
+    ],
+    "dog": [
+      0.84,
+      0.88
+    ],
+    "frog": [
+      0.9025,
+      0.97
+    ],
+    "horse": [
+      0.925,
+      0.9675
+    ],
+    "ship": [
+      0.94,
+      0.9825
+    ],
+    "truck": [
+      0.905,
+      0.97
+    ]
+  },
+  "confusion_matrices": [
+    [
+      [
+        372,
+        2,
+        7,
+        1,
+        0,
+        2,
+        1,
+        0,
+        9,
+        6
+      ],
+      [
+        5,
+        384,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        7
+      ],
+      [
+        14,
+        0,
+        334,
+        16,
+        7,
+        14,
+        7,
+        6,
+        1,
+        1
+      ],
+      [
+        5,
+        1,
+        13,
+        325,
+        4,
+        35,
+        9,
+        5,
+        0,
+        3
+      ],
+      [
+        6,
+        0,
+        6,
+        14,
+        346,
+        13,
+        4,
+        11,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        23,
+        9,
+        336,
+        2,
+        16,
+        1,
+        1
+      ],
+      [
+        4,
+        0,
+        13,
+        14,
+        1,
+        4,
+        361,
+        1,
+        2,
+        0
+      ],
+      [
+        5,
+        0,
+        4,
+        7,
+        3,
+        9,
+        0,
+        370,
+        1,
+        1
+      ],
+      [
+        11,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        376,
+        7
+      ],
+      [
+        11,
+        14,
+        0,
+        2,
+        0,
+        0,
+        4,
+        4,
+        3,
+        362
+      ]
+    ],
+    [
+      [
+        390,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        4,
+        1
+      ],
+      [
+        2,
+        394,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      [
+        6,
+        0,
+        378,
+        6,
+        4,
+        4,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        364,
+        3,
+        21,
+        5,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        4,
+        2,
+        382,
+        4,
+        1,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        26,
+        8,
+        352,
+        2,
+        8,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        5,
+        3,
+        1,
+        1,
+        388,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        0,
+        3,
+        1,
+        7,
+        0,
+        387,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        393,
+        2
+      ],
+      [
+        2,
+        6,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        388
+      ]
+    ]
+  ],
+  "selected_examples": {
+    "both_correct": [
+      {
+        "index": 1015,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "dog",
+        "confidence_cnn": 1.0,
+        "confidence_candidate": 1.0
+      },
+      {
+        "index": 6248,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "dog",
+        "confidence_cnn": 1.0,
+        "confidence_candidate": 1.0
+      },
+      {
+        "index": 6519,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "dog",
+        "confidence_cnn": 1.0,
+        "confidence_candidate": 1.0
+      },
+      {
+        "index": 17102,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "dog",
+        "confidence_cnn": 1.0,
+        "confidence_candidate": 1.0
+      }
+    ],
+    "corrected": [
+      {
+        "index": 25996,
+        "truth": "cat",
+        "baseline": "dog",
+        "candidate": "cat",
+        "confidence_cnn": 0.9976945519447327,
+        "confidence_candidate": 0.9999997615814209
+      },
+      {
+        "index": 3178,
+        "truth": "cat",
+        "baseline": "deer",
+        "candidate": "cat",
+        "confidence_cnn": 0.9842858910560608,
+        "confidence_candidate": 0.6474332213401794
+      },
+      {
+        "index": 11105,
+        "truth": "cat",
+        "baseline": "airplane",
+        "candidate": "cat",
+        "confidence_cnn": 0.9831194281578064,
+        "confidence_candidate": 0.9870272278785706
+      },
+      {
+        "index": 30754,
+        "truth": "cat",
+        "baseline": "dog",
+        "candidate": "cat",
+        "confidence_cnn": 0.9830968379974365,
+        "confidence_candidate": 0.9708195328712463
+      }
+    ],
+    "new_error": [
+      {
+        "index": 7590,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "frog",
+        "confidence_cnn": 0.9747913479804993,
+        "confidence_candidate": 0.9999890327453613
+      },
+      {
+        "index": 32219,
+        "truth": "cat",
+        "baseline": "cat",
+        "candidate": "dog",
+        "confidence_cnn": 0.58603435754776,
+        "confidence_candidate": 0.9913193583488464
+      },
+      {
+        "index": 37521,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "cat",
+        "confidence_cnn": 0.9972956776618958,
+        "confidence_candidate": 0.9885718822479248
+      },
+      {
+        "index": 28633,
+        "truth": "dog",
+        "baseline": "dog",
+        "candidate": "cat",
+        "confidence_cnn": 0.5269423127174377,
+        "confidence_candidate": 0.9842989444732666
+      }
+    ],
+    "both_wrong": [
+      {
+        "index": 39645,
+        "truth": "dog",
+        "baseline": "horse",
+        "candidate": "horse",
+        "confidence_cnn": 0.9985893368721008,
+        "confidence_candidate": 0.9995501637458801
+      },
+      {
+        "index": 29760,
+        "truth": "dog",
+        "baseline": "deer",
+        "candidate": "deer",
+        "confidence_cnn": 0.9973794221878052,
+        "confidence_candidate": 0.992081880569458
+      },
+      {
+        "index": 44432,
+        "truth": "dog",
+        "baseline": "horse",
+        "candidate": "horse",
+        "confidence_cnn": 0.9479949474334717,
+        "confidence_candidate": 0.9604976177215576
+      },
+      {
+        "index": 12033,
+        "truth": "cat",
+        "baseline": "frog",
+        "candidate": "frog",
+        "confidence_cnn": 0.9386478066444397,
+        "confidence_candidate": 0.9945443868637085
+      }
+    ]
+  },
+  "selection_rule": "Take four per outcome group, prioritizing true labels in the most confused bidirectional pair of the CNN; rank by wrong-model confidence or lower confidence of the two models for same-outcome groups; break ties by sample index."
+}

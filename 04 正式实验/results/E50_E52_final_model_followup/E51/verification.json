@@ -1,0 +1,17 @@
+{
+  "ended_at": "2026-11-30T12:05:14.292745+08:00",
+  "source_sha256": {
+    "E31_transfer_families\\official_predictions.npz": "678e1b36834f873316e8a65b6b144e6eb712f057607bfbfbfb8c5d8fb0b54c81",
+    "E42_transfer_loss_official_test\\official_predictions.npz": "a58cd401cb2da6674fb22ed5cbf5ecc423358175eea15d414808932696801360",
+    "E44_final_model_gating\\predictions.npz": "06c345a61d8545a5a091f7043a76a9f654c554977e7e17109582d2b7b95ca332",
+    "E38_transfer_losses\\cross_entropy_val_predictions.npz": "9bcac57927e7d848ab2b37869f9cdd2f2aef24932cea9f7b402804d25197b5e0",
+    "E38_transfer_losses\\label_smoothing_val_predictions.npz": "1b2a74a0ed6a77202ff0c23ee679e70716b780e2a68ff263ffecfa7be215c1b6"
+  },
+  "reused_argmax_unchanged": true,
+  "calibration_nll": {
+    "CE_raw": 0.16303702962519473,
+    "CE_cal": 0.1283659483508402,
+    "LS_raw": 0.15909447130919183,
+    "LS_cal": 0.1407851946276074
+  }
+}

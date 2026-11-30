@@ -1,0 +1,50 @@
+{
+  "state": "complete",
+  "updated": "2026-11-29T02:59:17+08:00",
+  "active": null,
+  "completed": [],
+  "runs": {
+    "E36_ema_seed42": {
+      "run": "E36_ema_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.9605,
+      "val_loss": 0.15099414291977883,
+      "epochs": 12,
+      "seconds": 743.3621657
+    },
+    "E36_plateau_seed42": {
+      "run": "E36_plateau_seed42",
+      "best_epoch": 10,
+      "val_accuracy": 0.956,
+      "val_loss": 0.16879214587807656,
+      "epochs": 12,
+      "seconds": 676.7947837
+    },
+    "E36_adamw_lr0005_seed42": {
+      "run": "E36_adamw_lr0005_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.95675,
+      "val_loss": 0.14195059502124788,
+      "epochs": 12,
+      "seconds": 678.2211867999999
+    },
+    "E36_sgd_lr01_seed42": {
+      "run": "E36_sgd_lr01_seed42",
+      "best_epoch": 12,
+      "val_accuracy": 0.9425,
+      "val_loss": 0.16965150588750838,
+      "epochs": 12,
+      "seconds": 725.5331486
+    },
+    "E36_sgd_lr02_seed42": {
+      "run": "E36_sgd_lr02_seed42",
+      "best_epoch": 3,
+      "val_accuracy": 0.8905,
+      "val_loss": 0.3217139322757721,
+      "epochs": 6,
+      "seconds": 300.4961563
+    }
+  },
+  "decisions": {},
+  "additional_interaction": false
+}

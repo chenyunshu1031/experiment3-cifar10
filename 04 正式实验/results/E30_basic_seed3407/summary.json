@@ -1,0 +1,63 @@
+{
+  "scope": "formal training and val_select evaluation",
+  "config": {
+    "seed": 3407,
+    "model": "cnn32",
+    "epochs": 60,
+    "batch_size": 128,
+    "lr": 0.05,
+    "warmup_epochs": 5,
+    "optimizer": "SGD",
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "augment": "basic",
+    "loss": "cross_entropy",
+    "scheduler": "warmup_cosine",
+    "precision": "fp16_amp",
+    "torch": "2.7.1+cu118",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+    "normalization": {
+      "mean": [
+        0.491694735754,
+        0.482434832091,
+        0.446646886319
+      ],
+      "std": [
+        0.247026791569,
+        0.243428572848,
+        0.261467662494
+      ]
+    },
+    "cnn_widths": [
+      32,
+      64,
+      128,
+      128
+    ]
+  },
+  "epochs_completed": 60,
+  "best_epoch": 59,
+  "best_val": {
+    "loss": 0.3210858461856842,
+    "accuracy": 0.9165,
+    "n": 4000,
+    "n_correct": 3666
+  },
+  "last_epoch": {
+    "epoch": 60,
+    "learning_rate": 0.005000000000000001,
+    "train_loss": 0.05754123628934225,
+    "train_accuracy": 0.9806,
+    "val_loss": 0.3211654856204987,
+    "val_accuracy": 0.913,
+    "train_n": 45000,
+    "val_n": 4000,
+    "seconds": 6.42993359999997
+  },
+  "elapsed_train_val_seconds": 386.64451349999996,
+  "peak_allocated_mib": 251.59619140625,
+  "parameter_count": 584170,
+  "best_sha256": "76759e83aed5ca87fb2c90d4b521b25740a89a42b9632efd01db8747ec6ce9ed",
+  "reload_verified": true
+}

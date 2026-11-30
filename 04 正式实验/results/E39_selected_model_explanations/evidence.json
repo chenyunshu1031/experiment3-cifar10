@@ -1,0 +1,158 @@
+{
+  "evaluation": "Fixed validation split; CPU float32, original image coordinates",
+  "split_sha256": "ae8be7ba2678d276c527513843addf1199241ff984f3ea32156fbd2122fe270f",
+  "class_names": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "seed": 20261129,
+  "cam_target": "True-class logit",
+  "occlusion_target": "True logit minus highest alternative logit",
+  "patch_size": 12,
+  "patch_fill": 0.5,
+  "random_patches_per_image": 8,
+  "sample": "Ten per true class without replacement, fixed seed",
+  "models": {
+    "cnn4": {
+      "n": 100,
+      "flat_heatmaps": 0,
+      "mean_hot_drop": 9.4563387966156,
+      "mean_random_drop": 5.07269513219595,
+      "mean_paired_difference": 4.383643664419651,
+      "paired_bootstrap_95": [
+        3.577607233181596,
+        5.2466816024258724
+      ],
+      "hot_greater_count": 88,
+      "run": "E25_four_stages_seed42",
+      "checkpoint_sha256": "7256faac69bd7edc1a277b137199f87459001a157a0104175e50c03532b79399",
+      "cam_grid": [
+        4,
+        4
+      ],
+      "cases": [
+        {
+          "index": 1015,
+          "truth": "dog",
+          "prediction": "dog",
+          "true_margin": 15.17660903930664
+        },
+        {
+          "index": 25996,
+          "truth": "cat",
+          "prediction": "cat",
+          "true_margin": 1.8947510719299316
+        },
+        {
+          "index": 7590,
+          "truth": "dog",
+          "prediction": "frog",
+          "true_margin": -2.0801267623901367
+        },
+        {
+          "index": 39645,
+          "truth": "dog",
+          "prediction": "horse",
+          "true_margin": -0.7018322944641113
+        }
+      ]
+    },
+    "resnet18": {
+      "n": 100,
+      "flat_heatmaps": 0,
+      "mean_hot_drop": 5.6790141677856445,
+      "mean_random_drop": 2.855220252275467,
+      "mean_paired_difference": 2.8237939155101777,
+      "paired_bootstrap_95": [
+        1.977338552340865,
+        3.670490517735481
+      ],
+      "hot_greater_count": 72,
+      "run": "E02_resnet32_seed42",
+      "checkpoint_sha256": "abb35d9dfe3b358839a9725bac80816459b615e69c5d1a1e2bce5a1a6f5060e9",
+      "cam_grid": [
+        4,
+        4
+      ],
+      "cases": [
+        {
+          "index": 1015,
+          "truth": "dog",
+          "prediction": "dog",
+          "true_margin": 8.551424980163574
+        },
+        {
+          "index": 25996,
+          "truth": "cat",
+          "prediction": "cat",
+          "true_margin": 7.004436492919922
+        },
+        {
+          "index": 7590,
+          "truth": "dog",
+          "prediction": "dog",
+          "true_margin": 3.677638053894043
+        },
+        {
+          "index": 39645,
+          "truth": "dog",
+          "prediction": "horse",
+          "true_margin": -1.5478906631469727
+        }
+      ]
+    },
+    "efficientnet_b0": {
+      "n": 100,
+      "flat_heatmaps": 0,
+      "mean_hot_drop": 5.597732539176941,
+      "mean_random_drop": 3.6457649958133698,
+      "mean_paired_difference": 1.9519675433635713,
+      "paired_bootstrap_95": [
+        0.9920621093958616,
+        2.90938913667202
+      ],
+      "hot_greater_count": 59,
+      "run": "E31_efficientnet_b0_seed42",
+      "checkpoint_sha256": "5d56d3d4fa9308201210484566bcc8aea4f02277410df1eb2ef58a7fc05f5059",
+      "cam_grid": [
+        3,
+        3
+      ],
+      "cases": [
+        {
+          "index": 1015,
+          "truth": "dog",
+          "prediction": "dog",
+          "true_margin": 19.374576568603516
+        },
+        {
+          "index": 25996,
+          "truth": "cat",
+          "prediction": "cat",
+          "true_margin": 8.990692138671875
+        },
+        {
+          "index": 7590,
+          "truth": "dog",
+          "prediction": "dog",
+          "true_margin": 7.5974602699279785
+        },
+        {
+          "index": 39645,
+          "truth": "dog",
+          "prediction": "horse",
+          "true_margin": -2.69978666305542
+        }
+      ]
+    }
+  },
+  "arrays_sha256": "bcefbcd2b8817dfb48e45140b769c2a970a9f3d6ea648768cec207d652de2f2b"
+}

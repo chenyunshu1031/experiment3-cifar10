@@ -1,0 +1,283 @@
+{
+  "split": "official_test",
+  "n": 10000,
+  "input_prediction_sha256": {
+    "cnn3": "804d4f63090aad900168280ae6325cfedc0ddece101781fd13aca5e00f83cc3a",
+    "cnn4": "cafa22226e63df7968f61f7ad5d8a9297d769fe6dbf6a5c4cf67a09d72d88589",
+    "resnet18": "66ee3afe9b5f0e4c2596a1416838da0ac673db6366a7e2b5db6c343b2e5f66e4",
+    "e31_winner": "678e1b36834f873316e8a65b6b144e6eb712f057607bfbfbfb8c5d8fb0b54c81"
+  },
+  "pair": {
+    "corrected": 673,
+    "new_errors": 250,
+    "both_wrong": 295
+  },
+  "resnet18_errors": 545,
+  "truth_rank2_among_errors": 409,
+  "resnet18_wrong_confidence_ge_90": 235,
+  "top_directions": [
+    {
+      "truth": "cat",
+      "prediction": "dog",
+      "cnn3": 120,
+      "cnn4": 107,
+      "resnet18": 84,
+      "e31_winner": 60,
+      "both_cnn4_and_resnet18": 34
+    },
+    {
+      "truth": "dog",
+      "prediction": "cat",
+      "cnn3": 59,
+      "cnn4": 53,
+      "resnet18": 55,
+      "e31_winner": 65,
+      "both_cnn4_and_resnet18": 17
+    },
+    {
+      "truth": "truck",
+      "prediction": "automobile",
+      "cnn3": 30,
+      "cnn4": 30,
+      "resnet18": 27,
+      "e31_winner": 23,
+      "both_cnn4_and_resnet18": 9
+    },
+    {
+      "truth": "airplane",
+      "prediction": "ship",
+      "cnn3": 24,
+      "cnn4": 24,
+      "resnet18": 22,
+      "e31_winner": 14,
+      "both_cnn4_and_resnet18": 11
+    }
+  ],
+  "cases": [
+    {
+      "index": 7099,
+      "group": "shared_confident",
+      "truth": "cat",
+      "cnn": "dog",
+      "cnn_conf": 0.999896380484219,
+      "transfer": "dog",
+      "transfer_conf": 0.999983626770636,
+      "transfer_truth_conf": 1.6192380260764456e-05,
+      "transfer_truth_rank": 2,
+      "visible_features": "主体边缘与背景色接近，头耳局部细节模糊。"
+    },
+    {
+      "index": 5700,
+      "group": "new_near_tie",
+      "truth": "cat",
+      "cnn": "cat",
+      "cnn_conf": 0.901186169860861,
+      "transfer": "dog",
+      "transfer_conf": 0.5064012115833226,
+      "transfer_truth_conf": 0.4933766970714917,
+      "transfer_truth_rank": 2,
+      "visible_features": "可见深色身体和细长尾状轮廓，头部细节不清。"
+    },
+    {
+      "index": 2729,
+      "group": "shared_confident",
+      "truth": "dog",
+      "cnn": "cat",
+      "cnn_conf": 0.9849423783690264,
+      "transfer": "cat",
+      "transfer_conf": 0.9984837048426576,
+      "transfer_truth_conf": 0.00040593258420314903,
+      "transfer_truth_rank": 3,
+      "visible_features": "浅色背景中的小型动物有尖耳，坐姿和猫的外观相近。"
+    },
+    {
+      "index": 9380,
+      "group": "new_near_tie",
+      "truth": "dog",
+      "cnn": "dog",
+      "cnn_conf": 0.9971890158386179,
+      "transfer": "cat",
+      "transfer_conf": 0.525606073774673,
+      "transfer_truth_conf": 0.4733169033667531,
+      "transfer_truth_rank": 2,
+      "visible_features": "主体被紧裁，亮色局部与深色边缘明显，全身结构缺失。"
+    },
+    {
+      "index": 853,
+      "group": "shared_confident",
+      "truth": "truck",
+      "cnn": "automobile",
+      "cnn_conf": 0.9999794355900878,
+      "transfer": "automobile",
+      "transfer_conf": 0.9983852723494857,
+      "transfer_truth_conf": 0.0013215932682410835,
+      "transfer_truth_rank": 2,
+      "visible_features": "前后车身相互遮挡，画面给出局部车窗与车身，货厢轮廓难辨。"
+    },
+    {
+      "index": 2111,
+      "group": "new_near_tie",
+      "truth": "truck",
+      "cnn": "truck",
+      "cnn_conf": 0.8577772383484722,
+      "transfer": "automobile",
+      "transfer_conf": 0.5551145329069991,
+      "transfer_truth_conf": 0.4448783615680063,
+      "transfer_truth_rank": 2,
+      "visible_features": "车前窗和驾驶室占据大部分画面，完整车体不在画面内。"
+    },
+    {
+      "index": 3342,
+      "group": "shared_confident",
+      "truth": "airplane",
+      "cnn": "ship",
+      "cnn_conf": 0.994612400793097,
+      "transfer": "ship",
+      "transfer_conf": 0.9906953211591791,
+      "transfer_truth_conf": 0.00555467127899724,
+      "transfer_truth_rank": 2,
+      "visible_features": "主体呈斜向，局部轮廓和蓝灰背景交叠，整机外形难辨。"
+    },
+    {
+      "index": 9507,
+      "group": "new_near_tie",
+      "truth": "airplane",
+      "cnn": "airplane",
+      "cnn_conf": 0.9156530738405363,
+      "transfer": "ship",
+      "transfer_conf": 0.5892885010981325,
+      "transfer_truth_conf": 0.41049652151119204,
+      "transfer_truth_rank": 2,
+      "visible_features": "蓝色主体横向延伸，清晰的机翼与机尾轮廓较少。"
+    }
+  ],
+  "case_rule": "Four most frequent ResNet-18 directions. Per direction, select the strongest shared wrong prediction (maximize the smaller confidence) and the closest top-two new error (CNN correct, ResNet-18 true label rank 2). Break ties by original zero-based test index.",
+  "transfer_winner": {
+    "run": "E31_efficientnet_b0_seed42",
+    "errors": 448,
+    "truth_rank2_among_errors": 338,
+    "corrected_vs_long_resnet18": 318,
+    "new_errors_vs_long_resnet18": 221,
+    "top_directions": [
+      {
+        "truth": "dog",
+        "prediction": "cat",
+        "count": 65
+      },
+      {
+        "truth": "cat",
+        "prediction": "dog",
+        "count": 60
+      },
+      {
+        "truth": "truck",
+        "prediction": "automobile",
+        "count": 23
+      },
+      {
+        "truth": "automobile",
+        "prediction": "truck",
+        "count": 17
+      }
+    ],
+    "case_rule": "Four most frequent directions that contain both required case types, compared to 43-epoch ResNet-18.",
+    "cases": [
+      {
+        "index": 5426,
+        "group": "shared_confident",
+        "truth": "dog",
+        "cnn": "cat",
+        "cnn_conf": 0.9999965825304906,
+        "transfer": "cat",
+        "transfer_conf": 0.9993187363262068,
+        "transfer_truth_conf": 0.0005703256820863699,
+        "transfer_truth_rank": 2,
+        "visible_features": "可见白色胸前区域和坐姿，头部轮廓小且模糊。"
+      },
+      {
+        "index": 6532,
+        "group": "new_near_tie",
+        "truth": "dog",
+        "cnn": "dog",
+        "cnn_conf": 0.974627238070727,
+        "transfer": "cat",
+        "transfer_conf": 0.49964275276991554,
+        "transfer_truth_conf": 0.47239472345162514,
+        "transfer_truth_rank": 2,
+        "visible_features": "深浅相间的面部和长耳可辨，头部周围紧贴手部及衣物。"
+      },
+      {
+        "index": 7099,
+        "group": "shared_confident",
+        "truth": "cat",
+        "cnn": "dog",
+        "cnn_conf": 0.999983626770636,
+        "transfer": "dog",
+        "transfer_conf": 0.9999913303466262,
+        "transfer_truth_conf": 8.158204732849657e-06,
+        "transfer_truth_rank": 2,
+        "visible_features": "主体边缘与背景色接近，头耳局部细节模糊。"
+      },
+      {
+        "index": 4938,
+        "group": "new_near_tie",
+        "truth": "cat",
+        "cnn": "cat",
+        "cnn_conf": 0.9739274830700837,
+        "transfer": "dog",
+        "transfer_conf": 0.5324737867576308,
+        "transfer_truth_conf": 0.46752618314645467,
+        "transfer_truth_rank": 2,
+        "visible_features": "身体横向占据大部分画面，面部细节轻微模糊。"
+      },
+      {
+        "index": 3450,
+        "group": "shared_confident",
+        "truth": "truck",
+        "cnn": "automobile",
+        "cnn_conf": 0.999999942252606,
+        "transfer": "automobile",
+        "transfer_conf": 0.9999999697058941,
+        "transfer_truth_conf": 2.0108179780802397e-08,
+        "transfer_truth_rank": 2,
+        "visible_features": "几乎只有车尾正面，车身侧面与货厢长度不可见。"
+      },
+      {
+        "index": 5254,
+        "group": "new_near_tie",
+        "truth": "truck",
+        "cnn": "truck",
+        "cnn_conf": 0.9999741017383591,
+        "transfer": "automobile",
+        "transfer_conf": 0.5316477770210264,
+        "transfer_truth_conf": 0.4682397205108202,
+        "transfer_truth_rank": 2,
+        "visible_features": "斜侧方有车身和轮胎，可见车体但后部轮廓较模糊。"
+      },
+      {
+        "index": 9227,
+        "group": "shared_confident",
+        "truth": "automobile",
+        "cnn": "truck",
+        "cnn_conf": 0.9999524173454787,
+        "transfer": "truck",
+        "transfer_conf": 0.9999474138679447,
+        "transfer_truth_conf": 5.2406057966515925e-05,
+        "transfer_truth_rank": 2,
+        "visible_features": "车辆呈斜侧视角，并与左侧和后方的多辆车重叠。"
+      },
+      {
+        "index": 4930,
+        "group": "new_near_tie",
+        "truth": "automobile",
+        "cnn": "automobile",
+        "cnn_conf": 0.9937693231265514,
+        "transfer": "truck",
+        "transfer_conf": 0.6395214674904514,
+        "transfer_truth_conf": 0.35941107009721984,
+        "transfer_truth_rank": 2,
+        "visible_features": "图像保留车辆前侧和高底盘，后半部分未完整呈现。"
+      }
+    ]
+  }
+}

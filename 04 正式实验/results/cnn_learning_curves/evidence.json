@@ -1,0 +1,106 @@
+{
+  "epochs": 60,
+  "comparison_window": [
+    51,
+    60
+  ],
+  "report_best": {
+    "baseline": {
+      "epoch": 58,
+      "learning_rate": 0.005146660954657621,
+      "train_loss": 0.12230197419060601,
+      "train_accuracy": 0.9602666666666667,
+      "val_loss": 0.36447296500205995,
+      "val_accuracy": 0.8915,
+      "train_n": 45000,
+      "val_n": 4000,
+      "seconds": 6.363272199999983
+    },
+    "four_stages": {
+      "epoch": 56,
+      "learning_rate": 0.005584731868797498,
+      "train_loss": 0.06365296043290032,
+      "train_accuracy": 0.9792222222222222,
+      "val_loss": 0.3265267332792282,
+      "val_accuracy": 0.9115,
+      "train_n": 45000,
+      "val_n": 4000,
+      "seconds": 6.575710000000015
+    },
+    "erase": {
+      "epoch": 55,
+      "learning_rate": 0.005911408093673812,
+      "train_loss": 0.1029070007218255,
+      "train_accuracy": 0.9645111111111111,
+      "val_loss": 0.2767371543645859,
+      "val_accuracy": 0.9195,
+      "train_n": 45000,
+      "val_n": 4000,
+      "seconds": 6.470260999999994
+    }
+  },
+  "last_ten_by_split": {
+    "20261124": {
+      "four_minus_baseline": {
+        "mean_accuracy_difference_pp": 2.417499999999999,
+        "mean_loss_difference": -0.049661333847045894
+      },
+      "four_minus_wide": {
+        "mean_accuracy_difference_pp": 0.10499999999999843,
+        "mean_loss_difference": 0.0078951715350151
+      }
+    },
+    "20261125": {
+      "four_minus_baseline": {
+        "mean_accuracy_difference_pp": 1.3624999999999987,
+        "mean_loss_difference": 0.0004306456774473111
+      },
+      "four_minus_wide": {
+        "mean_accuracy_difference_pp": -0.04749999999999921,
+        "mean_loss_difference": 0.016172733351588243
+      }
+    },
+    "20261126": {
+      "four_minus_baseline": {
+        "mean_accuracy_difference_pp": 1.8525000000000003,
+        "mean_loss_difference": -0.02313850966691971
+      },
+      "four_minus_wide": {
+        "mean_accuracy_difference_pp": 0.5399999999999983,
+        "mean_loss_difference": -0.00740759103298187
+      }
+    }
+  },
+  "last_ten_by_erasing_seed": {
+    "42": {
+      "mean_accuracy_difference_pp": 0.5574999999999997,
+      "mean_loss_difference": -0.04352795288562774
+    },
+    "2026": {
+      "mean_accuracy_difference_pp": -0.3575000000000017,
+      "mean_loss_difference": -0.006213121521472925
+    },
+    "3407": {
+      "mean_accuracy_difference_pp": 0.09499999999999842,
+      "mean_loss_difference": -0.021728106510639184
+    }
+  },
+  "inputs": {
+    "E25_two_stages_seed42": "7658da29476ee36309857cc395dfb9b0507c6e7cb2544c702a2e49e2f7be980c",
+    "E01_cnn32_seed42": "7bc1b938e9e09d99ebde5cb9392e89b853cf41fc2acc564a6e6b3186d8e09502",
+    "E25_four_stages_seed42": "8d4ace62e533338de0b9c308f48b0d9c6310f5baa248652f08cd4793ebd23fd4",
+    "E25_narrow_seed42": "e887fbaef56e86b57d8d08a30d682cc0870d9d946e7ac34039b06c4b6e34cd00",
+    "E25_wide_seed42": "b3bdd9334bde30fe6fd76307b399291a1ca713824759ede58a221da70cd45553",
+    "E27_split20261125_baseline_seed42": "d4ef21b0e9bcf298851e1c622fbe598a53b26450d7f099e280f73b2d6a09976e",
+    "E27_split20261125_four_stages_seed42": "05bccae6668b3e4fbb376fa3c2f9eb50744a297bd2508c3b09ae3474737ec4e3",
+    "E27_split20261125_wide_seed42": "9cb5cfe24270666a7ed040bffac9429dadc189a98cdfe68d5e21a46aec964f87",
+    "E27_split20261126_baseline_seed42": "d3b3ac477941643595151d5b13dd25f909f1534613741324ed235ca7e3b795e1",
+    "E27_split20261126_four_stages_seed42": "613e4a950b27c2af0d639b6bc33753a5de14032e6edac35c22dde9c9096d3e79",
+    "E27_split20261126_wide_seed42": "d87a18fd275eedde8bde561577927397b59d88cf53326fc0a4afa8bf81240798",
+    "E28_erase_seed42": "07b360d2f94f030a836d0ec3ae1a8d43169e777d069e0276044396420b6b3ea3",
+    "E30_basic_seed2026": "a379f9c58fc5aca9955ac28be93b1b56d98390147c4e0242ef2140683b14ff2c",
+    "E30_erase_seed2026": "7ae1caae9fb6e3193d253d514541be4267d5fdaa62bf75947c6e66380656d81f",
+    "E30_basic_seed3407": "3dcdf0e02d9670e09391072a96d13d8ac830979612ecf53c1e1406dfffa3ff57",
+    "E30_erase_seed3407": "3805ab4e2f514941b60ab084e42560811f015691187d99a790ed048e656ec1c8"
+  }
+}
