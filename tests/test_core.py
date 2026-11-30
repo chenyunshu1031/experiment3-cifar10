@@ -1,4 +1,3 @@
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -6,16 +5,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / '02 环境与数据'))
-sys.path.insert(0, str(ROOT / '04 正式实验'))
 
-from benchmark import cnn
-from calibration import scores
-from prepare_data import make_splits, validate_splits
-from reproduce import classification_metrics
-from selective_inference import fuse_flips, gate_mask, infer_batch
-from train import claim_run_folder, classification_loss, distillation_loss
+from src.models.architectures import cnn
+from src.evaluation.calibration import scores
+from src.data.prepare_data import make_splits, validate_splits
+from src.evaluation.metrics import classification_metrics
+from src.inference.selective_inference import fuse_flips, gate_mask, infer_batch
+from src.training.train import claim_run_folder, classification_loss, distillation_loss
 
 
 def setUpModule():

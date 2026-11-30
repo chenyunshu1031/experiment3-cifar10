@@ -2,17 +2,11 @@
 import argparse
 import csv
 import json
-from pathlib import Path
 import re
-import sys
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
-FORMAL = ROOT / '04 正式实验'
-HISTORY = FORMAL / 'results'
-OUTPUT = ROOT / 'reproduction_runs'
-sys.path.insert(0, str(FORMAL))
+from src.paths import RESULTS as HISTORY, RUNS as OUTPUT, best_checkpoint
 
 MODELS = {
     'cnn': ('E25_four_stages_seed42', 'E26_selected_cnn_test'),
@@ -30,11 +24,6 @@ def write_csv(path, rows):
         csv.writer(file).writerows(rows)
 
 
-def classification_metrics(truth, predicted):
-    matrix = np.bincount(10 * truth + predicted, minlength=100).reshape(10, 10)
-    return matrix, int(matrix.trace()), float(matrix.trace() / len(truth))
-
-
 def compare_e44(truth, mask, predicted):
     prefix = 'efficientnet_b0_smooth_cal_max_fixed'
     with np.load(HISTORY / 'E44_final_model_gating' / 'predictions.npz') as archive:
@@ -49,10 +38,11 @@ def compare_e44(truth, mask, predicted):
 
 
 def fit_gate(bundle, device):
-    from calibration import fit_temperature
-    from compare_final_gating import top_mask
-    from inference_studies import predict
-    from train import CifarData, DATA
+    from src.evaluation.calibration import fit_temperature
+    from experiments.efficient_inference.compare_final_gating import top_mask
+    from src.inference.prediction import predict
+    from src.data.dataset import CifarData
+    from src.paths import DATA
 
     data = CifarData('cpu')
     cal = read(DATA / 'cifar10_split_v1.json')['indices']['val_cal']
@@ -69,15 +59,17 @@ def fit_gate(bundle, device):
 
 def evaluate(args, out):
     import torch
-    from final_evaluation import official_data
-    from inference_studies import predict
-    from selective_inference import fuse_flips, gate_mask, infer_batch
-    from train import file_digest, model_for
+    from src.data.official import official_data
+    from src.evaluation.metrics import classification_metrics
+    from src.inference.prediction import predict
+    from src.inference.selective_inference import fuse_flips, gate_mask, infer_batch
+    from src.data.prepare_data import file_digest
+    from src.models.factory import model_for
 
     run, evidence = MODELS[args.model]
     historical = read(HISTORY / evidence / 'frozen_protocol.json')
     folder = HISTORY / run if args.checkpoint == 'archived' else OUTPUT / args.checkpoint
-    weight = folder / 'best.pt'
+    weight = best_checkpoint(folder)
     config = read(folder / 'config.json')
     reference_config = read(HISTORY / run / 'config.json')
     for field in set(config) | set(reference_config):

@@ -1,18 +1,14 @@
 """Recalculate key report results from saved arrays and timing CSV files on CPU."""
+import argparse
 import csv
 import json
 from hashlib import sha256
-from pathlib import Path
-import sys
 
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parent
-RESULTS = ROOT / '04 正式实验' / 'results'
-FOLLOWUP = RESULTS / 'E50_E52_final_model_followup'
-sys.path.insert(0, str(FOLLOWUP))
-from common import percentile_summary, softmax
+from src.paths import FOLLOWUP, ROOT, RESULTS
+from experiments.followup_shared import percentile_summary, softmax
 
 
 def read(path):
@@ -132,7 +128,20 @@ def verify_e52():
     print('E52: recomputed 27 rows from 2376 wall-clock records')
 
 
+def verify_artifact_bytes():
+    """Check the baseline byte count and SHA-256 of every moved historical artifact."""
+    manifest = rows(ROOT / 'docs' / 'audit' / 'artifact_sha256.csv')
+    for record in manifest:
+        path = ROOT / record['new_path']
+        if path.stat().st_size != int(record['bytes']) or digest(path) != record['sha256']:
+            raise ValueError(f"Historical byte mismatch: {record['new_path']}")
+    print(f'{len(manifest)} artifacts match their pre-migration SHA-256')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check-artifacts', action='store_true', help='Also validate all frozen file bytes')
+    args = parser.parse_args()
     for run, correct in (('E01_cnn32_seed42', 8888), ('E13_transfer_pretrained_seed42', 9455)):
         verify_official('E23_official_test', f'predictions/{run}.npz', correct, 'evidence.json', key=run)
     verify_official('E26_selected_cnn_test','predictions.npz',9032,'evidence.json')
@@ -143,6 +152,8 @@ def main():
     verify_e51((ce, ls))
     verify_e50()
     verify_e52()
+    if args.check_artifacts:
+        verify_artifact_bytes()
 
 
 if __name__ == '__main__':
