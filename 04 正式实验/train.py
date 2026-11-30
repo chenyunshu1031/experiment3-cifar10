@@ -103,6 +103,14 @@ def classification_loss(logits, target, cfg, training):
     return F.cross_entropy(logits, target, label_smoothing=cfg.get("label_smoothing", 0.0) if training else 0.0)
 
 
+def distillation_loss(student_logits, teacher_logits, temperature):
+    return temperature**2 * F.kl_div(
+        (student_logits.float() / temperature).log_softmax(1),
+        (teacher_logits.float() / temperature).softmax(1),
+        reduction="batchmean",
+    )
+
+
 def process(model, data, indices, cfg, optimizer=None, scaler=None, predict=False, ema=None, recipe=None, teacher=None):
     training = optimizer is not None
     pixel_transform, mixer = recipe if training and recipe is not None else (None, None)
@@ -144,10 +152,9 @@ def process(model, data, indices, cfg, optimizer=None, scaler=None, predict=Fals
                         pixels = F.interpolate(pixels, (size, size), mode="bilinear", align_corners=False)
                         teacher_input = ((pixels - mean) / std).contiguous(memory_format=torch.channels_last)
                         teacher_logits = teacher_model(teacher_input).float()
-                    match = F.kl_div((logits.float() / temperature).log_softmax(1),
-                                     (teacher_logits / temperature).softmax(1), reduction="batchmean")
+                    match = distillation_loss(logits, teacher_logits, temperature)
                     weight = cfg["distillation"]["weight"]
-                    loss = (1 - weight) * loss + weight * temperature**2 * match
+                    loss = (1 - weight) * loss + weight * match
             if training:
                 scaler.scale(loss).backward()
                 scaler.step(optimizer)
@@ -377,7 +384,22 @@ def export_best(folder, state, data, cfg):
                                                     "peak_allocated_mib", "parameter_count")}), flush=True)
 
 
+def claim_run_folder(folder, resume):
+    if resume:
+        if not any((folder / name).is_file() for name in ("last.pt", "last.previous.pt")):
+            raise ValueError(f"Unable to resume without a training checkpoint: {folder}")
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    if any(folder.iterdir()):
+        raise ValueError(f"Output directory is occupied; choose a new --run-dir: {folder}")
+    # Reserve even an existing empty directory before any training artifacts are written.
+    with (folder / ".training-run").open("x", encoding="utf-8"):
+        pass
+
+
 def train(args):
+    folder = args.run_dir or ROOT.parent / "reproduction_runs" / f"E01_{args.model}_seed{args.seed}"
+    claim_run_folder(folder, args.resume)
     device = "cuda"
     torch.manual_seed(args.seed)
     torch.backends.cudnn.deterministic = True
@@ -434,14 +456,7 @@ def train(args):
 
         cfg["augmentation_detail"] = recipe_details(args.augment)
         recipe = build_recipe(args.augment)
-    folder = args.run_dir or ROOT / "results" / f"E01_{args.model}_seed{args.seed}"
-    folder.mkdir(parents=True, exist_ok=True)
     last_path = folder / "last.pt"
-    has_checkpoint = last_path.is_file() or (folder / "last.previous.pt").is_file()
-    if has_checkpoint and not args.resume:
-        raise ValueError(f"Run already exists. Use --resume: {folder}")
-    if not has_checkpoint and args.resume:
-        raise ValueError(f"Unable to resume without a checkpoint: {folder}")
     weights = torch.load(family_weight, map_location="cpu", weights_only=True) if family_weight and not args.resume else None
     model = model_for(cfg, transfer_weights=weights)
     del weights

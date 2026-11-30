@@ -2,19 +2,18 @@
 
 from collections import Counter
 from pathlib import Path
-import sys
 
 import numpy as np
 import torch
 
-from common import OUT, RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, softmax, percentile_summary, now
+from common import OUT, RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, softmax, percentile_summary, now, output_args
 from explain_selected_models import grad_cam, STARTS, SEED, SIZE
 from explain_robustness import STEPS, TILE, tile_scores
 from inference_studies import model_bundle, predict
 from train import CifarData
 
 
-DEST=OUT/'E50'; HIST39=RESULTS/'E39_selected_model_explanations'; HIST40=RESULTS/'E40_explanation_robustness'
+ARCHIVE=OUT/'E50'; HIST39=RESULTS/'E39_selected_model_explanations'; HIST40=RESULTS/'E40_explanation_robustness'
 FRAC=STEPS/16; TOP=int(np.ceil(32*32*.20)); EPS=1e-8
 GROUP_NAMES=('both_correct','both_wrong','smoothed_corrected','smoothed_new_error')
 POSITIONS=[(r,c) for r in STARTS for c in STARTS]
@@ -85,7 +84,7 @@ def frozen_groups(data, ids):
     return all_group,np.array(cases)
 
 
-def run(saved=False):
+def run(DEST, saved=False):
     torch.set_num_threads(6)
     models=checkpoints()
     old39=read(HIST39/'evidence.json'); old40=read(HIST40/'evidence.json')
@@ -113,17 +112,16 @@ def run(saved=False):
                              'patch':'random metric minus hot metric (drop difference)','deletion':'random metric minus hot metric, trapezoid integration 0–50% divided by 0.5'},
                     bootstrap='10,000 paired image resamples within true class; seed 20261130; linear percentile 2.5%/97.5%; paired sample SD; no multiplicity correction')
     if saved:
-        frozen=read(DEST/'E50_FROZEN_PROTOCOL.json')
+        frozen=read(ARCHIVE/'E50_FROZEN_PROTOCOL.json')
         for key in ('models','cohort','case_ids','original_artifacts','heat','patch','deletion','effects','bootstrap'):
             assert frozen[key]==protocol[key] or key=='patch' and frozen[key]==dict(protocol[key],coords=[list(x) for x in POSITIONS])
-    else:
-        freeze_new(DEST,'E50_FROZEN_PROTOCOL.json',protocol)
+    freeze_new(DEST,'E50_FROZEN_PROTOCOL.json',dict(protocol, reuses_saved_predictions=saved))
     archives={'audit_indices':idx,'labels':y.numpy(),'images':imgs.permute(0,2,3,1).numpy(),'case_indices':case_ids,'case_labels':data.labels[case_ids].numpy(),
               'case_images':data.images[case_ids].permute(0,2,3,1).numpy(),'random_tile_orders':rand,'class_names':np.array(data.classes)}
     hs={}; raw={}; select={}
     for key,entry in models.items():
         if saved:
-            path=DEST/f'{key}_raw.npz'
+            path=ARCHIVE/f'{key}_raw.npz'
             with np.load(path,allow_pickle=False) as f:
                 assert f['heat'].shape==(len(idx),32,32) and f['case_heat'].shape == (len(case_ids),32,32)
                 hs[key]=f['heat']; raw[key]=tuple(f[n] for n in ('clean_logits','patch_logits','deletion_logits'))
@@ -209,4 +207,6 @@ def run(saved=False):
                    'npz_sha256':{p.name:digest(p) for p in DEST.glob('*.npz')}})
 
 
-if __name__=='__main__':run(saved='--summarize-saved' in sys.argv[1:])
+if __name__=='__main__':
+    dest, args = output_args('E50', allow_saved=True)
+    run(dest, saved=args.summarize_saved)

@@ -5,13 +5,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from common import OUT, RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, softmax, now
+from common import RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, softmax, now, output_args
 from calibration import fit_temperature
 from inference_studies import model_bundle, predict
 from train import CifarData, DATA
 
 
-DEST=OUT/'E51'; E44=RESULTS/'E44_final_model_gating'; E38=RESULTS/'E38_transfer_losses'
+E44=RESULTS/'E44_final_model_gating'; E38=RESULTS/'E38_transfer_losses'
 ARMS=('A_CE_raw','B_CE_cal','C_LS_raw','D_LS_cal')
 CONTRASTS={
     'LS_at_raw':[-1,0,1,0], 'LS_at_calibrated':[0,-1,0,1],
@@ -76,7 +76,7 @@ def paired_intervals(scope,y,values,summary):
     return results
 
 
-def run():
+def run(DEST):
     torch.set_num_threads(4); assert torch.cuda.is_available()
     models=checkpoints(); old=read(E44/'frozen_protocol.json'); old_e=read(E44/'evidence.json'); p44=E44/'predictions.npz'
     assert digest(p44)==old_e['predictions_sha256']
@@ -135,4 +135,6 @@ def run():
                   'LS_raw':metrics(labels,softmax(cal_ls))[0]['nll'],'LS_cal':metrics(labels,softmax(cal_ls,tls))[0]['nll']}})
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    dest, _ = output_args('E51')
+    run(dest)

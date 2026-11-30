@@ -16,6 +16,15 @@
 
 单视图只预测原图。固定门控对达到不确定度阈值的图像追加一次水平翻转，平均两份校准概率。准确率来自同一官方测试集的分阶段评估。详细证据见[最终结果](FINAL_RESULTS_SUMMARY.csv)与[实验索引](EXPERIMENTS.md)。
 
+### 快速验收
+
+| 路径 | 命令和输入 | 核验范围 |
+| --- | --- | --- |
+| A. CPU 离线结果核验 | 安装 NumPy 后运行 `python -B verify_archive.py` | 从已有预测、配对数据和计时 CSV 复算指标，无需图像、模型前向或 GPU |
+| B. CPU 功能测试 | 安装 CPU 或 CUDA 版 PyTorch 后运行 `python -B -m unittest discover -s tests -v` | 无需下载 CIFAR-10，实测通过 16 项 |
+| C. 固定权重真实推理 | 下载 CIFAR-10 后按第 3 节运行 `reproduce.py`，实际门控使用 `--selective-gating` | CPU 可小样本检查，CUDA 可运行官方 10,000 张 |
+| D. 完整训练及扩展实验 | 第 3 节给出 E25、E38 训练命令和 E50–E52 独立重跑入口 | 完整训练仅核验参数与输出目录保护，各项实际执行情况见[验收记录](VERIFICATION.md) |
+
 ## 1. 环境与依赖
 
 | 用途 | 实际环境 |
@@ -35,7 +44,7 @@ $plot = '.\.venv-figures\Scripts\python.exe'
 & $plot -m pip install -r requirements-figures.txt
 ```
 
-GPU 环境任选一条创建方式，随后使用该环境解释器。
+只做 A 时，在独立环境运行 `python -m pip install numpy==2.0.2` 即可。B、C 可使用 CPU 或 CUDA 环境，D 的主线训练需要 CUDA。CPU 和 CUDA wheel 使用两个独立环境。
 
 ```powershell
 # Windows Python Launcher 已能找到 Python 3.9 时
@@ -43,8 +52,12 @@ py -3.9 -m venv .venv-train
 $lab = '.\.venv-train\Scripts\python.exe'
 # 或从已能运行 conda 的终端执行 conda create -n cifar10 python=3.9.25 pip
 # 然后 conda activate cifar10，并设置 $lab = (Get-Command python).Source
-& $lab -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu118
+& $lab -m pip install --upgrade pip
 & $lab -m pip install -r requirements.txt
+# CPU 环境执行这一行
+& $lab -m pip install torch==2.7.1+cpu torchvision==0.22.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+# CUDA 环境执行这一行
+& $lab -m pip install torch==2.7.1+cu118 torchvision==0.22.1+cu118 --extra-index-url https://download.pytorch.org/whl/cu118
 & $lab -c "import sys,torch,torchvision,numpy; print(sys.version,torch.__version__,torchvision.__version__,numpy.__version__); print(torch.version.cuda,torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU')"
 ```
 
@@ -88,19 +101,37 @@ report_figures/                     报告所用7张图
 
 ImageNet 初始化权重下载后放在 `03 初期对比/weights/`，正式训练入口从相对目录加载。完整数据、课程材料和带身份信息的正式报告由课程渠道提交，仓库范围见[公开材料说明](PUBLIC_EXPORT.md)。
 
+核心实现可以按任务定位。
+
+| 实现 | 入口 |
+| --- | --- |
+| 自建 CNN 和基础增强 | [benchmark.py](02%20环境与数据/benchmark.py) 的 `cnn`、`batch_images) |
+| 训练循环、交叉熵、标签平滑与蒸馏 | [train.py](04%20正式实验/train.py) 的 `train`、`process`、`classification_loss`、`distillation_loss` |
+| 混合增强与注意力 | [augmentation_recipes.py](04%20正式实验/augmentation_recipes.py)、[attention_modules.py](04%20正式实验/attention_modules.py) |
+| 温度校准、冻结规则与动态子批门控 | [calibration.py](04%20正式实验/calibration.py)、[compare_final_gating.py](04%20正式实验/compare_final_gating.py)、[selective_inference.py](04%20正式实验/selective_inference.py) |
+| Grad-CAM 与区域干预 | [explain_selected_models.py](04%20正式实验/explain_selected_models.py)、[run_e50.py](04%20正式实验/results/E50_E52_final_model_followup/run_e50.py) |
+
 ## 3. 运行顺序
 
-### A. 快速核验
+### A. CPU 离线结果核验
 
 克隆和安装依赖后，直接运行离线核验。它只读公共归档，不要求下载 CIFAR-10，不调用模型和 GPU。
 
 ```powershell
-& $plot -B verify_archive.py
+python -B verify_archive.py
 ```
 
 应核对到原三段CNN 8,888/10,000，四段CNN 9,032，擦除版9,050，预训练ResNet-18 9,455，B0 CE 9,552、LS 9,569，固定门控9,596及1,054个额外视图，并复算 E50 配对区间、E51八行概率指标、E52 27行计时汇总。每个单视图模型的逐类准确率和混淆矩阵也随预测检查。结果均为历史产物的复算。
 
-下载与检查数据如下。官网下载不通时，可在官方页面下载再放到同一位置，或使用[历史镜像来源](https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/dataset/cifar.py)并核对官方 MD5 `c58f30108f718f92721af3b95e74349a`。原 `prepare_data.py` 负责验证和生成索引，下载由命令或浏览器完成。已存在的两个JSON须与复算逐字节匹配；有差异脚本会报错。
+### B. CPU 功能测试
+
+```powershell
+& $lab -B -m unittest discover -s tests -v
+```
+
+### C. 固定权重真实推理
+
+用官方 URL 下载数据并核对 MD5 `c58f30108f718f92721af3b95e74349a`。官网连接较慢时，可将 URL 换为 `https://dataset.bj.bcebos.com/cifar/cifar-10-python.tar.gz`，本轮实际使用该公开镜像并通过同一摘要核验。现有划分与审计 JSON 须与 `prepare_data.py` 复算逐字节匹配。
 
 ```powershell
 $data = '02 环境与数据/data'
@@ -108,16 +139,21 @@ if (-not (Test-Path "$data/cifar-10-python.tar.gz")) {
     Invoke-WebRequest 'https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz' -OutFile "$data/cifar-10-python.tar.gz"
 }
 & $lab -B '02 环境与数据/prepare_data.py'
-& $lab -B reproduce.py --model cnn --limit 16 --name smoke_cnn
-& $lab -B reproduce.py --model b0-ls --limit 16 --name smoke_b0
-& $lab -B reproduce.py --model cnn --name archived_cnn
-& $lab -B reproduce.py --model b0-ls --name archived_b0
-& $lab -B reproduce.py --model b0-ls --gating --name archived_gate
+& $lab -B reproduce.py --model cnn --device cpu --limit 16 --name smoke_cnn
+& $lab -B reproduce.py --model b0-ls --device cpu --limit 16 --name smoke_b0
+& $lab -B reproduce.py --model cnn --device cuda --name archived_cnn
+& $lab -B reproduce.py --model b0-ls --device cuda --name archived_b0
+& $lab -B reproduce.py --model b0-ls --device cuda --selective-gating --name archived_gate
+& $lab -B reproduce.py --model b0-ls --device cuda --gating --name archived_replay
 ```
 
-`reproduce.py` 从归档加载并检查 SHA-256，默认覆盖官方10,000张。`--limit 16` 只检测加载和前向，不作为总体精度估计。`--gating` 用校准集拟合温度、验证集复算阈值并输出复算值，归档权重的正式回放使用冻结值。每次向 `reproduction_runs/<name>/` 新建输出，已有同名目录会停止。预期文件为 `predictions.npz`、`predictions.csv`、`class_accuracy.csv`、`confusion.csv`、`summary.json`。新 CSV 的 `index,true_label,predicted_label` 对应官方零基行号、真实类与预测类整数。
+`reproduce.py` 检查权重 SHA-256，默认覆盖官方 10,000 张。`--limit 16` 用于加载和前向检查。CPU 环境只运行 `--device cpu` 的命令。每次取新的 `--name`，输出到 `reproduction_runs/<name>/`。
 
-### B. 完整复现两条主线
+- `--selective-gating` 用冻结温度和阈值，按需收集并前向翻转子批。输出的 `predictions.npz` 含 `gate_mask`、`predicted`、触发索引 `flip_indices` 及对应 `flip_logits`。本轮实测 10,000 原图加 1,054 翻转，共 11,054 视图。
+- `--gating` 是兼容 E44 的预测回放，前向两份全量视图，再按掩码融合，并复算校准温度与阈值。实际前向 20,000 视图，回放不能用于验证真实推理加速。
+- 两个入口的 `summary.json` 均记录实际原图、翻转、总前向数和准确率。归档权重另记录与 E44 的掩码和预测差异数及官方零基行号。详细数值见[验收记录](VERIFICATION.md)，实测吞吐应使用 E52 计时入口。
+
+### D. 完整训练及扩展实验
 
 使用已验证的固定划分、CUDA 环境和相同训练参数。新训练统一写入 `reproduction_runs/`。E25四段 CNN 的历史最佳为第56轮，训练/验证AMP 91.150%，最终测试FP32 90.32%。E38/E42 最终 B0 的历史最佳为第12轮，验证 AMP 96.375%、FP32 96.300%，官方单视图95.69%。新运行使用该次训练的最佳权重，结果可随平台和训练随机性变化。
 
@@ -133,17 +169,35 @@ Get-FileHash -Algorithm SHA256 -LiteralPath $b0
 & $lab -B reproduce.py --model cnn --checkpoint cnn42 --name cnn42_test
 & $lab -B '04 正式实验/train.py' --model transfer96 --transfer-family efficientnet_b0 --pretrained --transfer-input-size 96 --epochs 12 --freeze-epochs 2 --seed 42 --batch-size 64 --family-optimizer AdamW --lr 0.001 --backbone-lr 0.0003 --transfer-schedule transfer_cosine --weight-decay 0.01 --augment basic --label-smoothing 0.05 --run-dir reproduction_runs/b0ls42
 & $lab -B reproduce.py --model b0-ls --checkpoint b0ls42 --name b0ls42_test
-& $lab -B reproduce.py --model b0-ls --checkpoint b0ls42 --gating --name b0ls42_gate
+& $lab -B reproduce.py --model b0-ls --checkpoint b0ls42 --selective-gating --name b0ls42_gate
 ```
 
-训练输出 `config.json`、逐轮 `metrics.csv`、`summary.json`、`best.pt`、`last.pt` 和 `val_predictions.npz`。中断时可把相同训练命令的末尾加 `--resume`，由 `last.pt` 恢复，损坏时尝试 `last.previous.pt`。复现新 B0 的门控先最小化 `val_cal` 上的NLL，再取 `val_select` 上第400和401大的 `1−max(p)` 分数的中点。校准及阈值均不读取官方标签。训练、评估和计时均不要求先运行所有95次训练。
+训练输出 `config.json`、逐轮 `metrics.csv`、`summary.json`、`best.pt`、`last.pt` 和 `val_predictions.npz`。新训练拒绝已有内容的输出目录。仅对本次训练的同一配置与目录使用 `--resume`，由 `last.pt` 恢复，损坏时尝试 `last.previous.pt`。复现新 B0 的门控先最小化 `val_cal` 上的 NLL，再取 `val_select` 上第 400 和 401 大的 `1−max(p)` 分数中点。校准及阈值均不读取官方标签。训练、评估和计时均不要求先运行所有 95 次训练。
 
-绘图命令读取归档。绘图脚本写回相应的 `results/` 派生目录，建议在克隆副本运行。训练曲线使用已存逐轮 CSV，可不下载图像。错分图需要图像原包及归档预测。
+E50–E52 复用 CIFAR-10 与冻结归档。每个命令写入指定的新目录，历史输入与输出见[实验索引](EXPERIMENTS.md#e50e52-重跑依赖与产物)。
 
 ```powershell
-& $plot -B '04 正式实验/compare_training_curves.py'
-& $plot -B '04 正式实验/review_official_errors.py'
-& $plot -B '04 正式实验/plot_validation_studies.py' E20
+$follow = '04 正式实验/results/E50_E52_final_model_followup'
+& $lab -B "$follow/run_e50.py" --name rerun_e50
+& $lab -B "$follow/run_e51.py" --name rerun_e51
+& $lab -B "$follow/run_e52.py" --name rerun_e52
+& $plot -B "$follow/plot_followup.py" --name rerun_followup_figures
+```
+
+旧版绘图入口写入固定相对路径，因此放在独立工作树执行。训练曲线使用已存逐轮 CSV。错分图还需要图像原包。以下命令要求 `$plot` 为已配置的绝对解释器路径或可通过当前 PATH 找到的命令。
+
+```powershell
+$plot = (Resolve-Path $plot).Path
+git worktree add --detach reproduction_runs/legacy_plots HEAD
+Copy-Item -LiteralPath '02 环境与数据/data/cifar-10-python.tar.gz' -Destination 'reproduction_runs/legacy_plots/02 环境与数据/data/'
+Push-Location reproduction_runs/legacy_plots
+try {
+    & $plot -B '04 正式实验/compare_training_curves.py'
+    & $plot -B '04 正式实验/review_official_errors.py'
+    & $plot -B '04 正式实验/plot_validation_studies.py' E20
+} finally {
+    Pop-Location
+}
 ```
 
 输出为 `results/cnn_learning_curves/` 的四张曲线、`results/E32_official_error_review/` 的混淆矩阵和错图、E20的 `robustness_curves.png`。仓库中 `report_figures/` 保存报告里实际嵌入的版式。

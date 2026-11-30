@@ -2,7 +2,6 @@ import argparse
 import csv
 from datetime import datetime
 import json
-import msvcrt
 from pathlib import Path
 import statistics
 import subprocess
@@ -124,7 +123,8 @@ class Queue:
                 if existing.get(key) != value:
                     raise ValueError(f"Existing config differs in {name}: {key}")
         reached = len(metrics(name)) if (folder / "metrics.csv").is_file() else 0
-        self.active = {"run": name, "target_epoch": target, "log": str(folder / "console.log")}
+        log_path = folder.with_name(f"{folder.name}.console.log")
+        self.active = {"run": name, "target_epoch": target, "log": str(log_path)}
         self.update()
         if reached < target or (target == epochs and not (folder / "summary.json").is_file()):
             command = [sys.executable, "-u", str(ROOT / "train.py"), "--run-dir", str(folder),
@@ -140,7 +140,7 @@ class Queue:
                 else:
                     command.extend((option, str(value)))
             print(f"{datetime.now().isoformat(timespec='seconds')} {name} {reached}/{target}", flush=True)
-            with (folder / "console.log").open("a", encoding="utf-8") as log:
+            with log_path.open("a", encoding="utf-8") as log:
                 for attempt in range(3):
                     has_checkpoint = any((folder / file).is_file() for file in ("last.pt", "last.previous.pt"))
                     launch = command + (["--resume"] if has_checkpoint else [])
@@ -155,7 +155,7 @@ class Queue:
                     log.flush()
                     time.sleep(3)
             if process.returncode:
-                raise RuntimeError(f"{name} exited with {process.returncode}. See {folder / 'console.log'}")
+                raise RuntimeError(f"{name} exited with {process.returncode}. See {log_path}")
         self.run_metadata[name] = best_at(name, target)
         self.active = None
         self.update()
@@ -294,6 +294,7 @@ class Queue:
 
 
 if __name__ == "__main__":
+    import msvcrt
     parser = argparse.ArgumentParser(description="Run or resume the formal CIFAR-10 training queue.")
     parser.add_argument("--wait-for-e02", action="store_true")
     parser.add_argument("--interaction-repeats", action="store_true")

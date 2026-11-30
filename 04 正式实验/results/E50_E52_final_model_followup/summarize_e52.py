@@ -4,7 +4,7 @@ import csv
 
 import numpy as np
 
-from common import csv_out
+from common import csv_out, output_args
 
 
 D=Path(__file__).resolve().parent/'E52'
@@ -14,7 +14,7 @@ def read(name):
     with (D/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 
 
-def run():
+def run(dest):
     by_key={(int(r['repeat']),int(r['batch_size']),r['policy']):r for r in read('PER_ROUND_LATENCY.csv')}
     contrasts=[]; correlations=[]
     for b in (1,16,64):
@@ -33,7 +33,9 @@ def run():
             v=np.array([float(x[key]) for x in sub]); coeff=float(np.corrcoef(xs,v)[0,1])
             correlations.append(dict(batch=b,clock_metric=key,n=len(xs),pearson=coeff,trigger_min=int(xs.min()),trigger_max=int(xs.max()),
                 median_trigger=float(np.median(xs)),slow_n=len(idx),slow_median_trigger=float(np.median(xs[idx])),slow_trigger_counts='/'.join(str(x) for x in xs[idx])))
-    csv_out(D/'PAIRED_ROUND_COMPARISONS.csv',contrasts);csv_out(D/'TRIGGER_CORRELATIONS.csv',correlations)
+    csv_out(dest/'PAIRED_ROUND_COMPARISONS.csv',contrasts);csv_out(dest/'TRIGGER_CORRELATIONS.csv',correlations)
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    dest, _ = output_args('E52 archive summary')
+    run(dest)

@@ -8,18 +8,18 @@ from time import perf_counter
 import numpy as np
 import torch
 
-from common import OUT, RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, now, hardware
-from inference_studies import model_bundle, prepare
+from common import RESULTS, FORMAL, read, digest, freeze_new, csv_out, provenance, checkpoints, now, hardware, output_args
+from inference_studies import model_bundle
+from selective_inference import infer_batch
 from train import CifarData
 
 
-DEST=OUT/'E52'; E44=RESULTS/'E44_final_model_gating'
+E44=RESULTS/'E44_final_model_gating'
 POLICIES=('single','cal_max','all_flip'); BATCH_COUNTS={1:120,16:96,64:48}; REPEATS=3; WARM=12
 STAGES=('preprocess_original','forward_original','confidence','mask_select','dynamic_collect','forward_flipped','fusion_writeback')
 
 
 def infer(bundle,data,ids,policy,t,cutoff,marks=None):
-    model,size,mean,std,_=bundle
     host=[]
     def mark(i):
         if marks:
@@ -27,27 +27,8 @@ def infer(bundle,data,ids,policy,t,cutoff,marks=None):
 
     mark(0)
     x=data.images[ids].float().div_(255)
-    px=prepare(x,size,mean,std)
-    mark(1)
-    z=model(px)
-    mark(2)
-    original=(z/t).softmax(1)
-    confidence=1-original.max(1).values if policy=='cal_max' else None
-    mark(3)
-    needed=torch.where(confidence>=cutoff)[0] if policy=='cal_max' else None
-    mark(4)
-    if policy=='all_flip':extra=x.flip((-1,))
-    elif needed is not None and len(needed):extra=x[needed].flip((-1,))
-    else:extra=None
-    mark(5)
-    flipped=(model(prepare(extra,size,mean,std))/t).softmax(1) if extra is not None else None
-    mark(6)
-    if flipped is not None:
-        if needed is None:original=(original+flipped)/2
-        else:original[needed]=(original[needed]+flipped)/2
-    original.argmax(1)
-    mark(7)
-    return 0 if extra is None else len(extra),host
+    result=infer_batch(bundle,x,policy,t,cutoff,mark=mark)
+    return 0 if result.flip_logits is None else len(result.flip_logits),host
 
 
 def interleaved_order(count,seed):
@@ -125,7 +106,7 @@ def trace_summary(rows):
 
 
 @torch.inference_mode()
-def run():
+def run(DEST):
     torch.set_num_threads(4); assert torch.cuda.is_available()
     m=checkpoints()['LS']; f=read(E44/'frozen_protocol.json'); spec=f['models']['efficientnet_b0_smooth']
     assert m['checkpoint_sha256']==spec['checkpoint_sha256'] and spec['chosen_calibrated_rule']=='cal_max'
@@ -134,7 +115,7 @@ def run():
     g=torch.Generator().manual_seed(20261125); order=data.val[torch.randperm(len(data.val),generator=g).cuda()]
     bundle=model_bundle(m['run'],'cuda');assert bundle[-1]==m['checkpoint_sha256']
     device=torch.cuda.get_device_properties(0)
-    meta=provenance(Path(__file__).resolve(),[FORMAL/'inference_studies.py',FORMAL/'profile_gating_stages.py'],torch,gpu=True)
+    meta=provenance(Path(__file__).resolve(),[FORMAL/'inference_studies.py',FORMAL/'selective_inference.py',FORMAL/'profile_gating_stages.py'],torch,gpu=True)
     meta.update(checkpoint=m,dataset='val_select, GPU-resident uint8 CIFAR-10',split_sha256=data.split_sha256,
                 e44_protocol_sha256=digest(E44/'frozen_protocol.json'),e44_latency_sha256=digest(E44/'latency.json'),temperature=t,uncertainty_cutoff=c,
                 reference='E44 provides batch 1/64 historical wall and batch64 combined stage trace; E52 adds batch16, 3 repetitions, P95, separate confidence/mask/gather',
@@ -167,4 +148,6 @@ def run():
                'trigger_exact_match_between_passes':True,'raw_csv_sha256':{p.name:digest(p) for p in DEST.glob('round*.csv')}})
 
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    dest, _ = output_args('E52')
+    run(dest)

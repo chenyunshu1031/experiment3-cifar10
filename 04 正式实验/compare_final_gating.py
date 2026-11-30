@@ -1,7 +1,6 @@
 """E44. Compare frozen-model gates with separate calibration and selection splits."""
 import csv
 from datetime import datetime
-import msvcrt
 
 import numpy as np
 import torch
@@ -206,6 +205,7 @@ def run():
 
 
 if __name__ == "__main__":
+    import msvcrt
     OUT.mkdir(exist_ok=True)
     with (OUT / "run.lock").open("a+b") as lock:
         lock.seek(0)

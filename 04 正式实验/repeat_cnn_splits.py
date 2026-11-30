@@ -99,7 +99,7 @@ def compare():
                 if not (output / "summary.json").is_file():
                     if any((output / name).is_file() for name in ("last.pt", "last.previous.pt")):
                         args.append("--resume")
-                    with (output / "console.log").open("a", encoding="utf-8") as log:
+                    with output.with_name(f"{output.name}.console.log").open("a", encoding="utf-8") as log:
                         subprocess.run(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
             row = checked_best(run, indices, labels, expected)
             record["models"][key] = row

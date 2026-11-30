@@ -1,6 +1,8 @@
 # 实验索引 E01–E52
 
-表中 Python 命令从 [`04 正式实验/`](04%20正式实验) 执行，`python` 指 README 中相应的解释器。`Q` 表示 `python run_training.py --interaction-repeats`，负责前期训练与复验。该队列会比较各组训练状态并写出结果。历史冻结入口和补充队列适合在独立工作副本按原依赖链运行。公开快照只有七份代表性最佳权重，重跑整个队列或恢复某些历史推理前，需重新生成缺少的权重与检查点。直接核验归档使用仓库根目录的 `python -B verify_archive.py`，完整主线命令见 [README](README.md#3-运行顺序)。
+表中 E01 与 E50–E52 是可直接重跑的入口，均写入仓库根目录的 `reproduction_runs/`。E01 命令从 [`04 正式实验/`](04%20正式实验) 执行，E50–E52 也可按 [README](README.md#3-运行顺序) 从仓库根目录执行。`python` 指 README 中相应的解释器。执行前选用新的目录名。
+
+其余表中命令用于定位历史入口。`Q` 对应历史前期训练队列 `run_training.py --interaction-repeats`。这些旧入口含固定写入路径，如需调用，每次先执行 `git worktree add --detach reproduction_runs/legacy_<实验编号> HEAD` 并进入该独立工作树，从其中的 `04 正式实验/` 执行。公开快照提供七份代表性最佳权重，旧队列及部分历史冻结入口还依赖缺失的权重、续跑检查点或历史状态。无需运行旧队列即可在仓库根目录用 `python -B verify_archive.py` 核验归档。可用的两条完整主线命令见 [README](README.md#3-运行顺序)。
 
 下列 `results/` 路径均相对于 `04 正式实验/`。训练目录里的 `config.json`、`metrics.csv`、`summary.json`、`val_predictions.npz` 保存配置、逐轮轨迹、最佳权重和逐图结果。汇总项使用原始实验证据，不按后来报告的叙事重新编号。结果与推断边界见[科学审查](SCIENTIFIC_REVIEW.md)、[统计复算](STATISTICAL_SUMMARY.csv)与[证据矩阵](CLAIM_EVIDENCE_MATRIX.csv)。
 
@@ -8,7 +10,7 @@
 
 | 编号 | 问题与关键对照 | 类型与入口 | 证据 | 报告 |
 | --- | --- | --- | --- | --- |
-| E01 | 原三段CNN，32/64/128，60轮、42 | 完整训练 `python train.py` | `results/E01_cnn32_seed42/` | §2、§4 |
+| E01 | 原三段CNN，32/64/128，60轮、42 | 完整训练 `python train.py --run-dir ../reproduction_runs/e01_seed42`。省略目录时，默认写入 `../reproduction_runs/E01_cnn32_seed42` | `results/E01_cnn32_seed42/` | §2、§4 |
 | E02 | CNN对CIFAR ResNet-18，同60轮和32×32 | 完整训练 Q | `results/E02_resnet32_seed42/` | §2.3 |
 | E12–E14 | 96×96标准入口ResNet-18，预训练与同冻结日程随机初始化，另43轮全量随机参照 | 完整训练 Q，E12为冻结阶段 | `results/E13_transfer_pretrained_seed42/`、`results/E14_transfer_random_seed42/`、`results/E14_transfer_random_all_seed42/` | §3.1 |
 | E15 | 固定候选和原CNN在42、2026、3407复验 | 完整训练 Q | `results/training_queue_status.json` 的 E15、对应复验目录 | §4、§6 |
@@ -50,9 +52,21 @@
 | E24 | 报告组织及复现验收 | 文档复核，仓库根目录 `python verify_archive.py` | [验收记录](VERIFICATION.md) | 全文 |
 | E32 | 逐类误分、漏判与新增错分、代表样本 | 离线 `python review_official_errors.py`，需要官方原图 | `results/E32_official_error_review/` | §4 |
 | E39–E40 | 三模型Grad-CAM、同面积随机窗、渐进遮挡；Score-CAM与IG对照 | 固定权重 `python explain_selected_models.py`、`python explain_robustness.py` | `results/E39_selected_model_explanations/`、`results/E40_explanation_robustness/` | §5.3 |
-| E44 | 最终B0固定门控、同预算指标与阶段计时 | `python compare_final_gating.py`、`python profile_gating_stages.py`；仓库根目录的只读入口为 `python reproduce.py --model b0-ls --gating --name archived_gate` | `results/E44_final_model_gating/` | §5.2 |
-| E50 | CE与LS共享100图，热区/随机窗，原始与归一化分差 | 历史推理 `python results/E50_E52_final_model_followup/run_e50.py`；CPU核验归档 | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E50) | §5.3 |
-| E51 | CE与LS各自校准前后四组，选择性风险与概率质量 | 历史推理 `python results/E50_E52_final_model_followup/run_e51.py`；CPU核验归档 | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E51) | §5.1 |
-| E52 | 批量1／16／64，三轮交错，记录视图、吞吐、P90/P95 | 历史计时 `python results/E50_E52_final_model_followup/run_e52.py`；CPU从原始墙钟记录复算 | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E52) | §5.2 |
+| E44 | 最终B0固定门控、同预算指标与阶段计时 | 历史入口 `compare_final_gating.py`、`profile_gating_stages.py`；仓库根目录使用 `python reproduce.py --model b0-ls --selective-gating --name archived_gate` | `results/E44_final_model_gating/` | §5.2 |
+| E50 | CE与LS共享100图，热区/随机窗，原始与归一化分差 | CPU 推理 `python results/E50_E52_final_model_followup/run_e50.py --name rerun_e50` | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E50) | §5.3 |
+| E51 | CE与LS各自校准前后四组，选择性风险与概率质量 | CUDA 校准前向 `python results/E50_E52_final_model_followup/run_e51.py --name rerun_e51` | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E51) | §5.1 |
+| E52 | 批量1／16／64，三轮交错，记录视图、吞吐、P90/P95 | CUDA 计时 `python results/E50_E52_final_model_followup/run_e52.py --name rerun_e52` | [原始记录](04%20正式实验/results/E50_E52_final_model_followup/E52) | §5.2 |
+
+## E50–E52 重跑依赖与产物
+
+三项共用经摘要校验的 CIFAR-10 原包、仓库内的划分与冻结协议。初始化权重无需另行下载。输出目录 `reproduction_runs/<name>/` 必须是新目录。
+
+| 入口 | 权重、设备与历史输入 | 新目录产物 |
+| --- | --- | --- |
+| E50 | CPU FP32，CE 与 LS 两份 B0 `best.pt`，复用 E39/E40 原始样本、遮挡顺序与非 B0 参考，以及 E38 验证逐图预测。可加 `--summarize-saved` 直接读取 E50 原始 NPZ，仍需数据用于核对样本 | 冻结协议，CE/LS 原始 NPZ（执行前向时），逐图、热区重合、配对区间、遮挡曲线、案例 CSV，`cohort_and_curves.npz` 与验收 JSON |
+| E51 | CUDA FP32 仅补跑 CE 校准集前向，校验两份 B0 权重摘要。复用 E44 的 LS 校准预测，E38 的双方验证预测，E31/E42 的双方官方预测 | 校准协议与两份校准 logits，概率指标、分箱、风险覆盖、配对与排序变化 CSV，验收 JSON |
+| E52 | CUDA，最终 LS B0 `best.pt`、E44 冻结温度、阈值及历史计时作为参考。对 `val_select` 执行真实选择性前向 | 冻结协议、各批量各轮的 wall／trace CSV、吞吐与延迟统计、触发数分组、验收 JSON |
+
+`summarize_e52.py --name <新目录>` 从历史计时表生成两张汇总 CSV。`plot_followup.py --name <新目录>` 读取 E50–E52 归档并另存图像。两者都与训练目录无关。
 
 [E50–E52分析及历史命令](04%20正式实验/results/E50_E52_final_model_followup/FOLLOWUP_EXPERIMENT_SUMMARY.md)中的独占写入入口需要空的相应输出文件集。历史 `verify_followup.py` 对早期报告版本和原冻结文件进行哈希审计，公开材料请通过根目录的 `verify_archive.py` 验收。公开归档保留原始数据和结论的对应关系，历史论文或实验课件原文件随课程渠道查阅。

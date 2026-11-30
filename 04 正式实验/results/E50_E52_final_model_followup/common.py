@@ -1,10 +1,12 @@
-"""Read-only access to the frozen comparisons. Only write in this follow-up directory."""
+"""Read frozen comparisons and create independent follow-up output directories."""
+import argparse
 import csv
 from datetime import datetime
 from hashlib import sha256
 import json
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 
@@ -20,6 +22,19 @@ sys.path.insert(0, str(FORMAL))
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
+
+
+def output_args(experiment, *, allow_saved=False):
+    parser = argparse.ArgumentParser(description=f'Rerun {experiment} into an independent output directory.')
+    parser.add_argument('--name', required=True, help='New folder under reproduction_runs')
+    if allow_saved:
+        parser.add_argument('--summarize-saved', action='store_true', help='Read the archived raw E50 predictions')
+    args = parser.parse_args()
+    if not re.fullmatch(r'[\w-]+', args.name):
+        parser.error('Use a simple folder name')
+    dest = PROJECT / 'reproduction_runs' / args.name
+    dest.mkdir(parents=True, exist_ok=False)
+    return dest, args
 
 
 def digest(path):

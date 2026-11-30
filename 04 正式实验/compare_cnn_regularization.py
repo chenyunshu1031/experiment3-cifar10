@@ -33,7 +33,7 @@ def train_cell(run, config):
             "--weight-decay", str(config["weight_decay"]), "--augment", config["augment"]]
     if any((folder / name).is_file() for name in ("last.pt", "last.previous.pt")):
         args.append("--resume")
-    with (folder / "console.log").open("a", encoding="utf-8") as log:
+    with folder.with_name(f"{folder.name}.console.log").open("a", encoding="utf-8") as log:
         subprocess.run(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
 
 

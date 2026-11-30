@@ -62,7 +62,7 @@ def compare():
                     "--cnn-widths", *map(str, widths)]
             if any((folder / file).is_file() for file in ("last.pt", "last.previous.pt")):
                 args.append("--resume")
-            with (folder / "console.log").open("a", encoding="utf-8") as log:
+            with folder.with_name(f"{folder.name}.console.log").open("a", encoding="utf-8") as log:
                 subprocess.run(args, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
         summary = load_json(folder / "summary.json")
         if summary["config"] != expected or not summary["reload_verified"]:
