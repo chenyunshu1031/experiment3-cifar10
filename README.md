@@ -269,11 +269,6 @@ with np.load("results/E26_selected_cnn_test/predictions.npz", allow_pickle=False
 
 **最终门控预测。** [E44 `predictions.npz`](results/E44_final_model_gating/predictions.npz) 的 `official_labels` 是10,000个真类；`efficientnet_b0_smooth_official_original` 和 `efficientnet_b0_smooth_official_flip` 是两视图的原始logits；`efficientnet_b0_smooth_cal_max_fixed_predicted` 为最终预测，`efficientnet_b0_smooth_cal_max_fixed_mask` 为额外视图布尔掩码。`calibration_indices`、`validation_indices` 对应训练集索引，掩码和预测均可用 `verify_archive.py` 从冻结规则派生。`rank10pct` 只作固定预算探索对照。
 
-### 课程交付
-
-本次作业通过课程群内的坚果云链接提交，截止时间为 **2026 年 12 月 3 日 23:59**。作业说明要求实验报告体现自行划分训练与验证、官方测试准确率、训练损失和准确率曲线、混淆矩阵、每类及总体准确率，以及错分分析。评分说明要求提供 README 运行指引，并在报告中说明模型原理、实验设置、结果和改进思考。
-
-此仓库提供代码、运行说明与可追溯的实验证据。带身份信息的正式报告通过课程渠道提交，完整数据原包按本页说明单独下载。 [公开材料范围](docs/PUBLIC_EXPORT.md)
 
 ## 6. 复现与限制
 
